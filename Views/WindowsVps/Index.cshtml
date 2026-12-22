@@ -1,0 +1,12 @@
+@model SuperWindowsServer.ViewModels.VpsPageViewModel
+
+@await Html.PartialAsync("_Hero", Model.Hero)
+@await Html.PartialAsync("_KeyBenefits", Model.BenefitsSection)
+@await Html.PartialAsync("_PricingSection", Model.Pricing)
+@await Html.PartialAsync("_VpsCalculator", Model.Calculator)
+@await Html.PartialAsync("_ManagementTabs", Model.ManagementTabs)
+@await Html.PartialAsync("_FeatureTabs", Model.FeatureTabs)
+@await Html.PartialAsync("_PlatformComparison", Model.Comparison)
+@await Html.PartialAsync("_FaqAccordion", Model.Faqs)
+@await Html.PartialAsync("_CtaBanner", Model.FinalCta)
+@await Html.PartialAsync("_VpsEnquirySection", Model)

@@ -1,0 +1,41 @@
+@{
+    var title = ViewData["Title"] as string ?? "SuperWindowsServer";
+    var description = ViewData["MetaDescription"] as string ?? "";
+    var canonical = ViewData["Canonical"] as string ?? "https://superwindowsserver.com/windows-vps";
+    var ogImage = ViewData["OgImage"] as string ?? "https://superwindowsserver.com/img/og-default.svg";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title</title>
+    <meta name="description" content="@description" />
+    <link rel="canonical" href="@canonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@canonical" />
+    <meta property="og:image" content="@ogImage" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+@{
+    var isVpsRoute = string.Equals(Context.Request.Path.Value?.TrimEnd('/'), "/windows-vps", StringComparison.OrdinalIgnoreCase);
+    var isHomeRoute = string.Equals(Context.Request.Path.Value, "/", StringComparison.Ordinal);
+    var defaultCurrency = isVpsRoute ? "INR" : "USD";
+}
+<body data-default-currency="@defaultCurrency" data-home="@(isHomeRoute ? "true" : "false")">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    @await Html.PartialAsync("_Header")
+
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    @await Html.PartialAsync("_Footer")
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "vps": {
+    "title": "Windows VPS Hosting in India | SuperWindows Server",
+    "description": "Run ASP.NET sites, databases and business apps on a private Windows VPS with a free dedicated IP and a 30-day money-back guarantee.",
+    "canonicalPath": "/windows-vps",
+    "keywords": "Windows VPS hosting, Windows VPS India, cheap Windows VPS, ASP.NET VPS hosting, Windows virtual private server",
+    "ogImage": "/img/og-default.svg"
+  },
+  "dedicated": {
+    "title": "Windows Dedicated Server Hosting India | SuperWindows Server",
+    "description": "Rent a full physical Windows server with RAID 1 storage, free IP addresses and management support. Choose from four plans.",
+    "canonicalPath": "/windows-dedicated-server",
+    "keywords": "windows dedicated server, dedicated windows server india, physical windows server, raid 1 dedicated server",
+    "ogImage": "/img/og-default.svg"
+  },
+  "cloud": {
+    "title": "Cloud Servers India | SuperWindows Server",
+    "description": "Cloud servers built on dedicated hardware, with resources added as your traffic grows, automatic failover, RAID 1 mirrored drives and a free dedicated IP.",
+    "canonicalPath": "/cloud-servers",
+    "keywords": "cloud servers, cloud server India, scalable cloud servers, dedicated hardware cloud",
+    "ogImage": "/img/og-default.svg"
+  },
+  "management": {
+    "title": "Windows Server Management Services | SuperWindows Server",
+    "description": "Let our engineers set up, secure, patch and troubleshoot your Windows server, so you can focus on your business. Ask for a custom plan.",
+    "canonicalPath": "/server-management",
+    "keywords": "Windows server management, managed Windows server, server administration India, Windows patch management, server support services",
+    "ogImage": "/img/og-default.svg"
+  },
+  "migration": {
+    "title": "Windows Server Migration Services | SuperWindows Server",
+    "description": "Move your websites, databases and applications to a new Windows server with a planned, tested migration. Share your details for a quote.",
+    "canonicalPath": "/server-migration",
+    "keywords": "Windows server migration, website migration India, server migration service, migrate to Windows VPS, application migration",
+    "ogImage": "/img/og-default.svg"
+  }
+}

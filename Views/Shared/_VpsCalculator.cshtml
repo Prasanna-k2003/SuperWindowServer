@@ -1,0 +1,145 @@
+@model SuperWindowsServer.Models.Content.CalculatorSectionModel
+@{
+    var calcPlansJson = System.Text.Json.JsonSerializer.Serialize(Model.Plans.Select(p => new {
+        name = p.Name,
+        price = p.Price ?? 0m,
+        priceUsd = p.PriceUsd ?? 0m,
+        yearlyPrice = p.YearlyPrice ?? 0m,
+        yearlyPriceUsd = p.YearlyPriceUsd ?? 0m,
+        cpu = p.Specs.TryGetValue("vCPU", out var vc) ? vc : (p.Specs.TryGetValue("CPU", out var c) ? c : (p.Specs.TryGetValue("Processor", out var proc) ? proc : "")),
+        ram = p.Specs.TryGetValue("RAM", out var r) ? r : "",
+        disk = p.Specs.TryGetValue("Disk space", out var d) ? d : (p.Specs.TryGetValue("Storage", out var st) ? st : ""),
+        bandwidth = p.Specs.TryGetValue("Bandwidth", out var b) ? b : ""
+    }));
+    var cpuStepsJson = System.Text.Json.JsonSerializer.Serialize(Model.CpuSteps);
+    var ramStepsJson = System.Text.Json.JsonSerializer.Serialize(Model.RamSteps);
+    var diskStepsJson = System.Text.Json.JsonSerializer.Serialize(Model.DiskSteps);
+    var cpuMax = Math.Max(0, Model.CpuSteps.Count - 1);
+    var ramMax = Math.Max(0, Model.RamSteps.Count - 1);
+    var diskMax = Math.Max(0, Model.DiskSteps.Count - 1);
+    var isDedicatedCalc = string.Equals(Model.Mode, "dedicated", StringComparison.OrdinalIgnoreCase);
+    var cpuMinVal = Model.CpuSteps.Count > 0 ? Model.CpuSteps[0] : 2;
+    var cpuMaxVal = Model.CpuSteps.Count > 0 ? Model.CpuSteps[Model.CpuSteps.Count - 1] : 16;
+    var ramMinVal = Model.RamSteps.Count > 0 ? Model.RamSteps[0] : 4;
+    var ramMaxVal = Model.RamSteps.Count > 0 ? Model.RamSteps[Model.RamSteps.Count - 1] : 64;
+    var diskMinVal = Model.DiskSteps.Count > 0 ? Model.DiskSteps[0] : 5;
+    var diskMaxVal = Model.DiskSteps.Count > 0 ? Model.DiskSteps[Model.DiskSteps.Count - 1] : 30;
+    string TickLeftCalc(string tick, int minV, int maxV)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(tick ?? "", @"\d+");
+        if (!m.Success || maxV <= minV) return "10px";
+        var v = int.Parse(m.Value);
+        var p = (double)(v - minV) / (maxV - minV);
+        return $"calc(10px + (100% - 20px) * {p.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture)})";
+    }
+}
+<section class="section section-alt" id="calculator">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">@Model.Tag</span>
+            <h2 class="section-title">@Model.Heading</h2>
+        </div>
+        <div id="vps-calculator"
+             class="calculator-card vps-calculator-card"
+             data-calc-mode="@Model.Mode"
+             data-vps-plans='@calcPlansJson'
+             data-cpu-steps='@cpuStepsJson'
+             data-ram-steps='@ramStepsJson'
+             data-disk-steps='@diskStepsJson'>
+            <div class="calculator-sliders">
+                <div class="calc-slider-group">
+                    <div class="calc-slider-header">
+                        <label class="calc-label-icon" for="calc-cpu">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+                            <span>@Model.CpuLabel</span>
+                        </label>
+                        <span id="calc-cpu-val" class="calc-value-badge">@Model.CpuInitialValue</span>
+                    </div>
+                    <input id="calc-cpu" type="range" class="calculator-slider" min="@(isDedicatedCalc ? cpuMinVal : 0)" max="@(isDedicatedCalc ? cpuMaxVal : cpuMax)" step="1" value="@(isDedicatedCalc ? cpuMinVal : 0)" data-direct-range="@(isDedicatedCalc ? "true" : "false")" aria-label="@Model.CpuLabel" />
+                    <div class="calc-ticks @(isDedicatedCalc ? "calc-ticks-exact" : "")" aria-hidden="true">
+                        @foreach (var tick in Model.CpuTicks)
+                        {
+                            if (isDedicatedCalc)
+                            {
+                                <span style="left: @TickLeftCalc(tick, cpuMinVal, cpuMaxVal);">@tick</span>
+                            }
+                            else
+                            {
+                                <span>@tick</span>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <div class="calc-slider-group">
+                    <div class="calc-slider-header">
+                        <label class="calc-label-icon" for="calc-ram">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19v-3M10 19v-3M14 19v-3M18 19v-3M8 11V9M16 11V9M12 11V9M2 15h20M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></svg>
+                            <span>@Model.RamLabel</span>
+                        </label>
+                        <span id="calc-ram-val" class="calc-value-badge">@Model.RamInitialValue</span>
+                    </div>
+                    <input id="calc-ram" type="range" class="calculator-slider" min="@(isDedicatedCalc ? ramMinVal : 0)" max="@(isDedicatedCalc ? ramMaxVal : ramMax)" step="1" value="@(isDedicatedCalc ? ramMinVal : 0)" data-direct-range="@(isDedicatedCalc ? "true" : "false")" aria-label="@Model.RamLabel" />
+                    <div class="calc-ticks @(isDedicatedCalc ? "calc-ticks-exact" : "")" aria-hidden="true">
+                        @foreach (var tick in Model.RamTicks)
+                        {
+                            if (isDedicatedCalc)
+                            {
+                                <span style="left: @TickLeftCalc(tick, ramMinVal, ramMaxVal);">@tick</span>
+                            }
+                            else
+                            {
+                                <span>@tick</span>
+                            }
+                        }
+                    </div>
+                </div>
+
+                @if (Model.DiskSteps.Count > 0)
+                {
+                    <div class="calc-slider-group">
+                        <div class="calc-slider-header">
+                            <label class="calc-label-icon" for="calc-disk">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+                                <span>@Model.DiskLabel</span>
+                            </label>
+                            <span id="calc-disk-val" class="calc-value-badge">@Model.DiskInitialValue</span>
+                        </div>
+                        <input id="calc-disk" type="range" class="calculator-slider" min="@(isDedicatedCalc ? diskMinVal : 0)" max="@(isDedicatedCalc ? diskMaxVal : diskMax)" step="1" value="@(isDedicatedCalc ? diskMinVal : 0)" data-direct-range="@(isDedicatedCalc ? "true" : "false")" aria-label="@Model.DiskLabel" />
+                        <div class="calc-ticks @(isDedicatedCalc ? "calc-ticks-exact" : "")" aria-hidden="true">
+                            @foreach (var tick in Model.DiskTicks)
+                            {
+                                if (isDedicatedCalc)
+                                {
+                                    <span style="left: @TickLeftCalc(tick, diskMinVal, diskMaxVal);">@tick</span>
+                                }
+                                else
+                                {
+                                    <span>@tick</span>
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="calculator-summary vps-calc-summary">
+                <div id="calc-estimate-label" class="calc-estimate-label">@Model.EstimateLabel</div>
+                <div id="calc-plan-name" class="calc-plan-name" @(isDedicatedCalc ? "hidden" : null)>@Model.DefaultPlanName</div>
+                <div id="calc-price-row" class="calc-price-row">
+                    <span id="calc-price-val" class="calc-price-val">@Model.InitialPrice</span>
+                    <span id="calc-price-period" class="calc-price-period">@Model.InitialPricePeriod</span>
+                </div>
+                <p id="calc-includes-line" class="calc-includes-line">@Model.InitialIncludes</p>
+                <a id="calc-deploy-btn" class="btn btn-primary-scs btn-block calc-deploy-btn" href="#enquiry">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>@Model.DeployButtonText</span>
+                </a>
+                @if (!isDedicatedCalc)
+                {
+                    <p class="calc-base-note">@Model.BaseNote</p>
+                }
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,362 @@
+{
+  "vps": {
+    "eyebrow": "Choosing a platform",
+    "heading": "Choose the right server for your workload",
+    "columns": [ "Criteria", "Windows VPS", "Windows Dedicated Server", "Cloud Servers" ],
+    "rows": [
+      {
+        "label": "What you rent",
+        "values": [
+          { "text": "A private virtual server" },
+          { "text": "A whole physical server" },
+          { "text": "A cloud server built on dedicated hardware" }
+        ]
+      },
+      {
+        "label": "Hardware",
+        "values": [
+          { "text": "Shared machine, your own allocation" },
+          { "text": "One machine, only yours" },
+          { "text": "Dedicated hardware, resources added as needed" }
+        ]
+      },
+      {
+        "label": "Control",
+        "values": [
+          { "text": "Server-level control" },
+          { "text": "Full server control" },
+          { "text": "Firewall control for your package" }
+        ]
+      },
+      {
+        "label": "Dedicated IP",
+        "values": [
+          { "text": "1 with every plan" },
+          { "text": "2 with every plan" },
+          { "text": "1 with every package" }
+        ]
+      },
+      {
+        "label": "Storage",
+        "values": [
+          { "text": "Your allocated disk space" },
+          { "text": "Two disks, mirrored with RAID 1" },
+          { "text": "Instantly provisioned, mirrored RAID 1 drives" }
+        ]
+      },
+      {
+        "label": "Failover",
+        "values": [
+          { "text": "Automatic" },
+          { "text": "Automatic failover included" },
+          { "text": "Automatic failover" }
+        ]
+      },
+      {
+        "label": "Scaling",
+        "values": [
+          { "text": "Upgrade to a bigger plan" },
+          { "text": "Upgrade the server or move up" },
+          { "text": "Add resources as traffic grows" }
+        ]
+      },
+      {
+        "label": "Management",
+        "values": [
+          { "text": "Self-managed or Fully managed" },
+          { "text": "Management services available" },
+          { "text": "Management services available" }
+        ]
+      },
+      {
+        "label": "Best for",
+        "values": [
+          { "text": "Growing websites and applications" },
+          { "text": "Heavy databases and large systems" },
+          { "text": "Websites and applications with growing traffic" }
+        ]
+      },
+      {
+        "label": "Choose if",
+        "values": [
+          { "text": "You want a private server at a lower cost" },
+          { "text": "You need the full machine all the time" },
+          { "text": "You need flexible resources without owning hardware" }
+        ]
+      }
+    ],
+    "actionRow": [
+      { "text": "See Above", "url": "#plans" },
+      { "text": "View Dedicated", "url": "/windows-dedicated-server" },
+      { "text": "View Cloud", "url": "/cloud-servers" }
+    ],
+    "note": "Prices and plans are shown above. Choose a plan to see its price."
+  },
+  "dedicated": {
+    "eyebrow": "Choosing a platform",
+    "heading": "Dedicated server or Windows VPS?",
+    "columns": [ "Criteria", "Windows Dedicated Server", "Windows VPS" ],
+    "rows": [
+      {
+        "label": "What you rent",
+        "values": [
+          { "text": "A whole physical server" },
+          { "text": "A private virtual server" }
+        ]
+      },
+      {
+        "label": "Hardware",
+        "values": [
+          { "text": "One machine, only yours" },
+          { "text": "Shared machine, your own allocation" }
+        ]
+      },
+      {
+        "label": "Control",
+        "values": [
+          { "text": "Full server control" },
+          { "text": "Server-level control" }
+        ]
+      },
+      {
+        "label": "Dedicated IP",
+        "values": [
+          { "text": "2 with every plan" },
+          { "text": "1 with every plan" }
+        ]
+      },
+      {
+        "label": "Storage",
+        "values": [
+          { "text": "Two disks, mirrored with RAID 1" },
+          { "text": "Your allocated disk space" }
+        ]
+      },
+      {
+        "label": "Failover",
+        "values": [
+          { "text": "Automatic failover included" },
+          { "text": "Automatic" }
+        ]
+      },
+      {
+        "label": "Scaling",
+        "values": [
+          { "text": "Upgrade the server or move up" },
+          { "text": "Upgrade to a bigger plan" }
+        ]
+      },
+      {
+        "label": "Management",
+        "values": [
+          { "text": "Management services available" },
+          { "text": "Self-managed or Fully managed" }
+        ]
+      },
+      {
+        "label": "Best for",
+        "values": [
+          { "text": "Heavy databases and large systems" },
+          { "text": "Growing websites and applications" }
+        ]
+      },
+      {
+        "label": "Choose if",
+        "values": [
+          { "text": "You need the full machine all the time" },
+          { "text": "You want a private server at a lower cost" }
+        ]
+      }
+    ],
+    "actionRow": [
+      { "text": "See Above", "url": "#plans" },
+      { "text": "View Windows VPS", "url": "/windows-vps" }
+    ],
+    "note": "Prices and plans are shown above. Choose a plan to see its price."
+  },
+  "cloud": {
+    "eyebrow": "Choosing a platform",
+    "heading": "Cloud server or dedicated server?",
+    "columns": [ "Criteria", "Cloud Servers", "Windows Dedicated Server" ],
+    "rows": [
+      {
+        "label": "What you rent",
+        "values": [
+          { "text": "A cloud server built on dedicated hardware" },
+          { "text": "A whole physical server" }
+        ]
+      },
+      {
+        "label": "Hardware",
+        "values": [
+          { "text": "Dedicated hardware, resources added as needed" },
+          { "text": "One machine, only yours" }
+        ]
+      },
+      {
+        "label": "Scaling",
+        "values": [
+          { "text": "Add resources as traffic grows" },
+          { "text": "Upgrade the server or move up" }
+        ]
+      },
+      {
+        "label": "Dedicated IP",
+        "values": [
+          { "text": "1 with every package" },
+          { "text": "2 with every plan" }
+        ]
+      },
+      {
+        "label": "Storage",
+        "values": [
+          { "text": "Instantly provisioned, mirrored RAID 1 drives" },
+          { "text": "Two disks, mirrored with RAID 1" }
+        ]
+      },
+      {
+        "label": "Failover",
+        "values": [
+          { "text": "Automatic failover" },
+          { "text": "Failover systems on request" }
+        ]
+      },
+      {
+        "label": "Choose if",
+        "values": [
+          { "text": "You want resources that grow with your traffic" },
+          { "text": "You need the full machine all the time" }
+        ]
+      }
+    ]
+  },
+  "management": {
+    "eyebrow": "COMPARISON",
+    "heading": "Self-Managed or Managed? Pick What Suits You",
+    "columns": [ "Criteria", "Self-managed server", "Fully managed server" ],
+    "rows": [
+      {
+        "label": "Who does updates",
+        "values": [
+          { "text": "You schedule, test and apply operating system and software updates on your own timetable." },
+          { "text": "Our engineers schedule, test and apply operating system updates within the scope agreed with you." }
+        ]
+      },
+      {
+        "label": "Who fixes problems",
+        "values": [
+          { "text": "You investigate and resolve issues, with our support available when you ask for help." },
+          { "text": "Our engineers investigate, resolve and report back on issues within the agreed scope." }
+        ]
+      },
+      {
+        "label": "Your effort",
+        "values": [
+          { "text": "High. You need administration skills and time for routine server tasks." },
+          { "text": "Low. Routine server tasks are handled for you, so your team can focus on the business." }
+        ]
+      },
+      {
+        "label": "Best suited for",
+        "values": [
+          { "text": "Teams with experienced server administrators who want full control." },
+          { "text": "Businesses without an in-house server administrator who want reliable day-to-day care." }
+        ]
+      },
+      {
+        "label": "Initial setup",
+        "values": [
+          { "text": "Configured by you or your technical team, to your own specifications." },
+          { "text": "Set up and initially hardened by our team, then handed over with a clear summary." }
+        ]
+      },
+      {
+        "label": "Operating system reinstall",
+        "values": [
+          { "text": "You reinstall the operating system when you decide it is needed." },
+          { "text": "Our team reinstalls the operating system when needed, within the agreed scope." }
+        ]
+      },
+      {
+        "label": "Security checks",
+        "values": [
+          { "text": "You run your own security checks and apply the fixes you choose." },
+          { "text": "Our team runs security checks and investigates suspected hacking attempts, with a written report." }
+        ]
+      },
+      {
+        "label": "Firewall setup",
+        "values": [
+          { "text": "You set and maintain the firewall rules for your server." },
+          { "text": "Our team sets up the basic firewall and applies changes you request." }
+        ]
+      },
+      {
+        "label": "Network and hardware issues",
+        "values": [
+          { "text": "You investigate, with our support available on request." },
+          { "text": "Our team investigates network and hardware issues and reports back with findings." }
+        ]
+      },
+      {
+        "label": "Software support",
+        "values": [
+          { "text": "You install, configure and maintain your own software." },
+          { "text": "Our team supports the core software listed in the scope agreed with you." }
+        ]
+      },
+      {
+        "label": "Monitoring and reporting",
+        "values": [
+          { "text": "You monitor your own server and keep your own records." },
+          { "text": "Our team provides a plain-language report of the work we did and what we found." }
+        ]
+      },
+      {
+        "label": "Scope of work",
+        "values": [
+          { "text": "Set by you, based on your own plans." },
+          { "text": "Agreed with you in writing before any work starts." }
+        ]
+      }
+    ],
+    "note": "Scope is agreed with you before work starts."
+  },
+  "migration": {
+    "eyebrow": "VERSATILE EXPERTISE",
+    "heading": "Migration Types We Handle",
+    "columns": [ "Type of move", "Details" ],
+    "rows": [
+      {
+        "label": "Another host to a Windows VPS",
+        "values": [
+          { "text": "Your sites and data move to a private Windows server" }
+        ]
+      },
+      {
+        "label": "Shared hosting to a VPS or dedicated server",
+        "values": [
+          { "text": "Growing sites move to more resources" }
+        ]
+      },
+      {
+        "label": "One Windows server to another",
+        "values": [
+          { "text": "Moves between servers, with testing first" }
+        ]
+      },
+      {
+        "label": "Older Windows Server to a newer version",
+        "values": [
+          { "text": "A planned move to a newer operating system" }
+        ]
+      },
+      {
+        "label": "Between CELEXSA plans",
+        "values": [
+          { "text": "Such as VPS to dedicated, as your needs change" }
+        ]
+      }
+    ]
+  }
+}

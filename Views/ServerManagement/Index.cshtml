@@ -1,0 +1,301 @@
+@model SuperWindowsServer.ViewModels.ManagementPageViewModel
+@{
+    ViewData["FaqSearchPlaceholder"] = "Search management FAQs (e.g., updates, security, setup)";
+}
+
+@await Html.PartialAsync("_Hero", Model.Hero)
+
+<section class="section">
+    <div class="container">
+        <div class="split-grid-2">
+            <div>
+                <span class="section-tag">PEACE OF MIND</span>
+                <h2 class="section-title">What Is Server Management?</h2>
+                <p>Every server needs regular care: setup, updates, watching for problems and fixing issues fast. Server management means a trained team does that work for you. You keep ownership of your server and your data.</p>
+                <div class="hero-actions split-actions">
+                    <a class="btn btn-primary-scs" href="#support-levels"><span>View Support Levels</span><svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+                    <a class="btn btn-outline-scs" href="#enquiry">Request an Audit</a>
+                </div>
+            </div>
+            <div class="management-card is-featured">
+                <span class="management-tag">Windows Server care</span>
+                <h3>What you get with our management</h3>
+                <ul class="checklist list-no-bottom">
+                    <li>
+                        <svg class="checklist-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                        <span>Setup and reinstallation handled by our engineers</span>
+                    </li>
+                    <li>
+                        <svg class="checklist-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                        <span>Updates and patches applied to keep your server current</span>
+                    </li>
+                    <li>
+                        <svg class="checklist-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                        <span>Security checks and investigation of suspected hacking attempts</span>
+                    </li>
+                    <li>
+                        <svg class="checklist-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                        <span>A plain-language report on what we did and what we found</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+@await Html.PartialAsync("_KeyBenefits", Model.BenefitsSection)
+
+<section class="section" id="support-levels">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">TIERED SUPPORT OPTIONS</span>
+            <h2 class="section-title">Choose the Level of Support</h2>
+        </div>
+        <p class="table-swipe-hint">Swipe to see more</p>
+        <div class="table-wrap" tabindex="0" aria-label="Choose the Level of Support">
+            <table class="data-table platform-table support-levels-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Features</th>
+                        <th scope="col">Essential</th>
+                        <th scope="col" class="is-highlighted-col">Business</th>
+                        <th scope="col">Complete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                                <span>Monitoring Coverage</span>
+                            </span>
+                        </td>
+                        <td>8 Hours</td>
+                        <td class="is-highlighted-col">12 Hours</td>
+                        <td>24/7</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></span>
+                                <span>Monitoring Type</span>
+                            </span>
+                        </td>
+                        <td>Business Hours</td>
+                        <td class="is-highlighted-col">Extended Hours</td>
+                        <td>Round-the-Clock</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                                <span>Manual Server Monitoring</span>
+                            </span>
+                        </td>
+                        <td>During Coverage</td>
+                        <td class="is-highlighted-col">During Coverage</td>
+                        <td>24/7</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                                <span>Server Health Checks</span>
+                            </span>
+                        </td>
+                        <td>During Coverage</td>
+                        <td class="is-highlighted-col">During Coverage</td>
+                        <td>Continuous</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                                <span>Performance Monitoring</span>
+                            </span>
+                        </td>
+                        <td>During Coverage</td>
+                        <td class="is-highlighted-col">During Coverage</td>
+                        <td>Continuous</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></span>
+                                <span>Resource Utilization Checks</span>
+                            </span>
+                        </td>
+                        <td>During Coverage</td>
+                        <td class="is-highlighted-col">During Coverage</td>
+                        <td>Continuous</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                                <span>Issue Identification</span>
+                            </span>
+                        </td>
+                        <td>During Coverage</td>
+                        <td class="is-highlighted-col">During Coverage</td>
+                        <td>24/7</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                                <span>Technical Support Availability</span>
+                            </span>
+                        </td>
+                        <td>Business Hours</td>
+                        <td class="is-highlighted-col">Extended Hours</td>
+                        <td>24/7</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></span>
+                                <span>Weekend Monitoring</span>
+                            </span>
+                        </td>
+                        <td><span class="cell-dash" aria-hidden="true">&mdash;</span> Not Included</td>
+                        <td class="is-highlighted-col"><span class="cell-dash" aria-hidden="true">&mdash;</span> Not Included*</td>
+                        <td>
+                            <span class="table-inline-check">
+                                <svg class="checklist-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Included</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+                                <span>Holiday Monitoring</span>
+                            </span>
+                        </td>
+                        <td><span class="cell-dash" aria-hidden="true">&mdash;</span> Not Included</td>
+                        <td class="is-highlighted-col"><span class="cell-dash" aria-hidden="true">&mdash;</span> Not Included*</td>
+                        <td>
+                            <span class="table-inline-check">
+                                <svg class="checklist-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>Included</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg></span>
+                                <span>Pricing</span>
+                            </span>
+                        </td>
+                        <td>Custom Quote</td>
+                        <td class="is-highlighted-col">Custom Quote</td>
+                        <td>Custom Quote</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="table-row-label">
+                                <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+                                <span>Next step</span>
+                            </span>
+                        </td>
+                        <td><a class="btn btn-outline-scs btn-sm" href="#enquiry" data-select-plan="Essential">Select Essential</a></td>
+                        <td class="is-highlighted-col"><a class="btn btn-primary-scs btn-sm" href="#enquiry" data-select-plan="Business">Select Business</a></td>
+                        <td><a class="btn btn-outline-scs btn-sm" href="#enquiry" data-select-plan="Complete">Select Complete</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="platform-table-note">* Weekend &amp; Holiday monitoring for Business tier is available as an on-demand add-on or scheduled support window.</p>
+    </div>
+</section>
+
+@await Html.PartialAsync("_PlatformComparison", Model.Comparison)
+
+<section class="section section-alt">
+    <div class="container" data-tabs>
+        <div class="section-header-center">
+            <span class="section-tag">IDEAL AUDIENCE</span>
+            <h2 class="section-title">Who Is Server Management For?</h2>
+        </div>
+        <div class="tabs-bar tabs-bar-center" role="tablist" aria-label="Who uses server management">
+            <button type="button" class="tab-btn" role="tab" id="mgmt-tab-1" aria-selected="true" aria-controls="mgmt-panel-1" tabindex="0">@Model.FeatureTabs.Tab1Label</button>
+            <button type="button" class="tab-btn" role="tab" id="mgmt-tab-2" aria-selected="false" aria-controls="mgmt-panel-2" tabindex="-1">@Model.FeatureTabs.Tab2Label</button>
+        </div>
+
+        <div id="mgmt-panel-1" class="tab-panel" role="tabpanel" aria-labelledby="mgmt-tab-1">
+            <div class="cards-grid">
+                @for (var i = 0; i < Model.FeatureTabs.Features.Count; i++)
+                {
+                    var item = Model.FeatureTabs.Features[i];
+                    <article class="info-card audience-card" tabindex="0">
+                        <div class="icon-box" aria-hidden="true">
+                            @switch (i)
+                            {
+                                case 0:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg>
+                                    break;
+                                case 1:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                                    break;
+                                case 2:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                                    break;
+                                case 3:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                    break;
+                                case 4:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                    break;
+                                default:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                                    break;
+                            }
+                        </div>
+                        <h3>@item.Title</h3>
+                        <p>@item.Description</p>
+                    </article>
+                }
+            </div>
+        </div>
+
+        <div id="mgmt-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="mgmt-tab-2" hidden>
+            <div class="why-choose-grid">
+                @for (var i = 0; i < Model.FeatureTabs.UseCases.Count; i++)
+                {
+                    var item = Model.FeatureTabs.UseCases[i];
+                    var isWide = i == 3;
+                    <article class="info-card audience-card @(isWide ? "why-choose-card-wide" : "")" tabindex="0">
+                        <div class="icon-box" aria-hidden="true">
+                            @switch (i)
+                            {
+                                case 0:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                                    break;
+                                case 1:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    break;
+                                case 2:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                    break;
+                                default:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                                    break;
+                            }
+                        </div>
+                        <div>
+                            <h3>@item.Title</h3>
+                            <p>@item.Description</p>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@await Html.PartialAsync("_FaqAccordion", Model.Faqs)
+@await Html.PartialAsync("_CtaBanner", Model.FinalCta)
+@await Html.PartialAsync("_ManagementEnquirySection", Model)

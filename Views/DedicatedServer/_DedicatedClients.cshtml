@@ -1,0 +1,99 @@
+@{
+    var internationalClients = new (string Name, string Img, string OptClass)[]
+    {
+        ("Vestas", "~/images/clients/international/vestas.png", "is-logo-wide"),
+        ("Star Tower and Parts", "~/images/clients/international/star-tower-and-parts.png", "is-logo-square"),
+        ("Microsoft", "~/images/clients/international/microsoft.png", "is-logo-mid"),
+        ("Red Hat", "~/images/clients/international/red-hat.png", "is-logo-mid"),
+        ("SUSE", "~/images/clients/international/suse.png", "is-logo-square"),
+        ("ESAB", "~/images/clients/international/esab.png", "is-logo-mid"),
+        ("Valeo", "~/images/clients/international/valeo.webp", "is-logo-mid"),
+        ("NVT Phybridge", "~/images/clients/international/nvt-phybridge.png", "is-logo-wide"),
+        ("SVM", "~/images/clients/international/svm.png", "is-logo-wide"),
+        ("Western Union", "~/images/clients/international/western-union.png", "is-logo-wide"),
+        ("Uzbekistan Airways", "~/images/clients/international/uzbekistan-airways.png", "is-logo-wide"),
+        ("Irish Web Solutions", "~/images/clients/international/irish-web-solutions.png", "is-logo-square"),
+        ("VTN VCASH", "~/images/clients/international/vtn-vcash.png", "is-logo-mid"),
+        ("TPH", "~/images/clients/international/tph.jpg", "is-logo-square"),
+        ("Clean Cayman", "~/images/clients/international/clean-cayman.png", "is-logo-square")
+    };
+
+    var indianClients = new (string Name, string Img, string OptClass)[]
+    {
+        ("TVS", "~/images/clients/indian/tvs.png", "is-logo-wide"),
+        ("Mercedes-Benz", "~/images/clients/indian/mercedes-benz.png", "is-logo-mid"),
+        ("Hyundai", "~/images/clients/indian/hyundai.png", "is-logo-wide"),
+        ("Vestas India", "~/images/clients/indian/vestas-india.png", "is-logo-wide"),
+        ("Hindustan Motors", "~/images/clients/indian/hindustan-motors.png", "is-logo-mid"),
+        ("Zoho", "~/images/clients/indian/zoho.png", "is-logo-mid"),
+        ("Indian Coast Guard", "~/images/clients/indian/indian-coast-guard.png", "is-logo-square"),
+        ("Indian National Congress", "~/images/clients/indian/indian-national-congress.webp", "is-logo-square is-round-badge"),
+        ("Chennai Super Kings", "~/images/clients/indian/chennai-super-kings.png", "is-logo-square"),
+        ("ExNoRa International", "~/images/clients/indian/exnora-international.png", "is-logo-wide"),
+        ("Witco", "~/images/clients/indian/witco.png", "is-logo-mid"),
+        ("Tata Communications", "~/images/clients/indian/tata-communications.png", "is-logo-wide"),
+        ("Sunbeam Schools", "~/images/clients/indian/sunbeam-schools.png", "is-logo-square"),
+        ("Chettinad Group of Companies", "~/images/clients/indian/chettinad-group.png", "is-logo-square"),
+        ("Government of Tamil Nadu", "~/images/clients/indian/government-of-tamil-nadu.png", "is-logo-square"),
+        ("TNPCB", "~/images/clients/indian/tnpcb.png", "is-logo-mid"),
+        ("Anjappar", "~/images/clients/indian/anjappar.png", "is-logo-mid"),
+        ("SDB", "~/images/clients/indian/sdb.png", "is-logo-square")
+    };
+}
+<section class="section ded-clients-section" aria-label="International and Indian Clients">
+    <div class="container">
+        <div class="section-header-center ded-clients-header">
+            <span class="ded-clients-badge">OUR CLIENTELE</span>
+            <h2 class="section-title">International &amp; Indian Clients</h2>
+            <p class="section-intro ded-clients-intro">Organisations across global and Indian markets relying on our dedicated Windows server solutions.</p>
+        </div>
+
+        <div class="ded-clients-group">
+            <div class="ded-clients-pill-wrap">
+                <span class="ded-clients-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    <span>INTERNATIONAL CLIENTS</span>
+                </span>
+            </div>
+            <div class="ded-clients-marquee">
+                <div class="ded-clients-track">
+                    @for (var pass = 0; pass < 2; pass++)
+                    {
+                        <div class="ded-clients-set" aria-hidden="@(pass == 1 ? "true" : "false")">
+                            @foreach (var c in internationalClients)
+                            {
+                                <div class="ded-client-card" title="@c.Name">
+                                    <img class="@c.OptClass" src="@Url.Content(c.Img)" alt="@(pass == 0 ? c.Name : "")" />
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="ded-clients-group">
+            <div class="ded-clients-pill-wrap">
+                <span class="ded-clients-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>INDIAN CLIENTS</span>
+                </span>
+            </div>
+            <div class="ded-clients-marquee">
+                <div class="ded-clients-track ded-clients-track-reverse">
+                    @for (var pass = 0; pass < 2; pass++)
+                    {
+                        <div class="ded-clients-set" aria-hidden="@(pass == 1 ? "true" : "false")">
+                            @foreach (var c in indianClients)
+                            {
+                                <div class="ded-client-card" title="@c.Name">
+                                    <img class="@c.OptClass" src="@Url.Content(c.Img)" alt="@(pass == 0 ? c.Name : "")" />
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

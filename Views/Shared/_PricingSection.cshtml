@@ -1,0 +1,63 @@
+@model SuperWindowsServer.Models.Content.PricingSectionModel
+<section class="section" id="plans">
+    <div id="pricing" style="scroll-margin-top: 88px;"></div>
+    <div class="container">
+        @if (Model.ShowBillingToggle)
+        {
+            <div class="billing-toggle-wrap">
+                <div class="billing-switch" role="tablist" aria-label="Billing period" data-billing-toggle>
+                    <button type="button" class="billing-tab is-active" role="tab" id="billing-monthly" aria-selected="true" data-billing-period="monthly" tabindex="0">@Model.MonthlyLabel</button>
+                    <button type="button" class="billing-tab" role="tab" id="billing-yearly" aria-selected="false" data-billing-period="yearly" tabindex="-1">
+                        <span>@Model.YearlyLabel</span>
+                        <span class="billing-save-badge">@Model.SaveBadge</span>
+                    </button>
+                </div>
+            </div>
+        }
+
+        <div class="section-header-center ded-pricing-intro">
+            <span class="section-tag ded-pricing-eyebrow">@Model.Tag</span>
+            <h2 class="section-title">@Model.Heading</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Intro))
+            {
+                <p class="section-intro" style="margin-left:auto; margin-right:auto;">@Model.Intro</p>
+            }
+        </div>
+
+        @if (Model.Highlights.Count > 0)
+        {
+            <ul class="pricing-highlights-strip" aria-label="@Model.HighlightsAriaLabel">
+                @for (var i = 0; i < Model.Highlights.Count; i++)
+                {
+                    <li class="pricing-highlight-pill">
+                        @switch (i % 3)
+                        {
+                            case 0:
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                                break;
+                            case 1:
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                                break;
+                            default:
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                break;
+                        }
+                        <span>@Model.Highlights[i]</span>
+                    </li>
+                }
+            </ul>
+        }
+
+        <div class="@(Model.Plans.Count == 3 ? "plans-grid-3" : "plans-grid")">
+            @foreach (var plan in Model.Plans)
+            {
+                @await Html.PartialAsync("_PlanCard", plan)
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.CustomBanner?.Heading))
+        {
+            @await Html.PartialAsync("_CustomQuoteBanner", Model.CustomBanner)
+        }
+    </div>
+</section>

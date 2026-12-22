@@ -1,0 +1,190 @@
+@model SuperWindowsServer.Models.Content.FeatureTabData
+<section class="section section-alt">
+    <div class="container" data-tabs>
+        <div class="tabs-bar tabs-bar-center" role="tablist" aria-label="Windows Dedicated Server details">
+            <button type="button" class="tab-btn tab-btn-icon" role="tab" id="vps-tab-3" aria-selected="true" aria-controls="vps-panel-3" tabindex="0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Security &amp; Reliability</span>
+            </button>
+            <button type="button" class="tab-btn tab-btn-icon" role="tab" id="vps-tab-1" aria-selected="false" aria-controls="vps-panel-1" tabindex="-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>What is included</span>
+            </button>
+            <button type="button" class="tab-btn tab-btn-icon" role="tab" id="vps-tab-2" aria-selected="false" aria-controls="vps-panel-2" tabindex="-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>@Model.Tab2Label</span>
+            </button>
+        </div>
+
+        <div id="vps-panel-3" class="tab-panel" role="tabpanel" aria-labelledby="vps-tab-3">
+            <div class="ded-sec-grid">
+                <div class="ded-sec-left">
+                    <span class="section-tag">SECURITY &amp; RELIABILITY</span>
+                    <h2 class="ded-sec-heading">Security &amp; Reliability</h2>
+                    <p class="ded-sec-intro">Dedicated hardware, network protection and optional Windows maintenance help keep your server secure and available.</p>
+                    <div class="ded-sec-list">
+                        <div class="ded-sec-item">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                            </div>
+                            <div class="ded-sec-copy">
+                                <h3>Disk &amp; Facility Protection</h3>
+                                <p>RAID 1 mirrored storage and protected data-centre facilities help safeguard server hardware and data availability.</p>
+                            </div>
+                        </div>
+                        <div class="ded-sec-item">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                            </div>
+                            <div class="ded-sec-copy">
+                                <h3>Network &amp; Threat Protection</h3>
+                                <p>Full firewall control and DDoS protection help manage network threats, with intrusion detection adding visibility into suspicious activity.</p>
+                            </div>
+                        </div>
+                        <div class="ded-sec-item">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                            </div>
+                            <div class="ded-sec-copy">
+                                <h3>Service Continuity &amp; Windows Maintenance</h3>
+                                <p>Automatic failover, administrator control and the 99.9% uptime target support continuity, while optional Windows patching and security hardening help maintain the server.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ded-arch-panel">
+                    <div class="ded-arch-header">
+                        <div>
+                            <span class="ded-arch-eyebrow">PLATFORM ARCHITECTURE</span>
+                            <h3 class="ded-arch-heading">Dedicated Server at a Glance</h3>
+                        </div>
+                        <span class="ded-arch-badge" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                        </span>
+                    </div>
+                    <div class="ded-arch-grid">
+                        <div class="ded-arch-card">
+                            <h4>RAID 1</h4>
+                            <p>Mirrored Storage.</p>
+                        </div>
+                        <div class="ded-arch-card">
+                            <h4>99.9%</h4>
+                            <p>Uptime Target.</p>
+                        </div>
+                        <div class="ded-arch-card">
+                            <h4>Automatic Failover</h4>
+                            <p>Hardware Resilience.</p>
+                        </div>
+                        <div class="ded-arch-card">
+                            <h4>DDoS Protection</h4>
+                            <p>Network Protection.</p>
+                        </div>
+                        <div class="ded-arch-card">
+                            <h4>Full Firewall Control</h4>
+                            <p>Configurable Rules.</p>
+                        </div>
+                        <div class="ded-arch-card">
+                            <h4>Data Centre Protection</h4>
+                            <p>Redundant Power, Cooling &amp; Fire Detection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="vps-panel-1" class="tab-panel" role="tabpanel" aria-labelledby="vps-tab-1" hidden>
+            <div class="section-header-center ded-inc-header">
+                <span class="section-tag">FEATURES IN DETAIL</span>
+                <h2 class="section-title">What Is Included With Every Dedicated Server</h2>
+            </div>
+            <div class="ded-inc-grid">
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Processor and memory choice</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Tested Super Micro hardware</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Components and OS choice</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Bandwidth and free IPs</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Easy upgrades</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Multiple databases</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Management services</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Plesk Obsidian Control Panel</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">IPMI/KVM-over-IP Hardware Console</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Private Networking &amp; vRack Connectivity</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">Dedicated Gigabit Network Connectivity</span>
+                </div>
+                <div class="ded-inc-card">
+                    <span class="ded-inc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="ded-inc-title">External Backup Storage Options</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="vps-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="vps-tab-2" hidden>
+            <h2>@Model.Tab2Heading</h2>
+            <div class="cards-grid">
+                @for (var i = 0; i < Model.UseCases.Count; i++)
+                {
+                    var u = Model.UseCases[i];
+                    <article class="info-card">
+                        <div class="icon-box" aria-hidden="true">
+                            @switch (i % 6)
+                            {
+                                case 0:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                                    break;
+                                case 1:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                    break;
+                                case 2:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                                    break;
+                                case 3:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                                    break;
+                                case 4:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    break;
+                                default:
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2" ry="2"/><line x1="2" x2="22" y1="20" y2="20"/></svg>
+                                    break;
+                            }
+                        </div>
+                        <h3>@u.Title</h3>
+                        <p>@u.Description</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>

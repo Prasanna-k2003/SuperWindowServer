@@ -1,0 +1,44 @@
+{
+    "plans": [
+        {
+            "name": "Basic",
+            "usdMonthly": 140,
+            "inrMonthly": 13008,
+            "vcpu": "Intel E3-1220LV2, 2.30 GHz dual core w/HT",
+            "ramGb": 4,
+            "storage": "1000 GB HDD, RAID 1",
+            "bandwidthTb": 5,
+            "freeIps": 2
+        },
+        {
+            "name": "SME",
+            "usdMonthly": 175,
+            "inrMonthly": 16260,
+            "vcpu": "Intel E3-1265LV2, 2.50 GHz quad core w/HT",
+            "ramGb": 4,
+            "storage": "1000 GB HDD, RAID 1",
+            "bandwidthTb": 5,
+            "freeIps": 2
+        },
+        {
+            "name": "Professional",
+            "usdMonthly": 230,
+            "inrMonthly": 21370,
+            "vcpu": "Intel E3-1265LV2, 2.50 GHz quad core w/HT",
+            "ramGb": 8,
+            "storage": "1000 GB HDD, RAID 1",
+            "bandwidthTb": 10,
+            "freeIps": 2
+        },
+        {
+            "name": "Corporate",
+            "usdMonthly": 250,
+            "inrMonthly": 23228,
+            "vcpu": "Intel E3-1230V2, 3.20 GHz quad core w/HT",
+            "ramGb": 16,
+            "storage": "1000 GB HDD, RAID 1",
+            "bandwidthTb": 15,
+            "freeIps": 2
+        }
+    ]
+}

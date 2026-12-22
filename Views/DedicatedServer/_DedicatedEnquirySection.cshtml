@@ -1,0 +1,77 @@
+@model SuperWindowsServer.ViewModels.DedicatedPageViewModel
+<section class="section" id="enquiry">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">@Model.EnquirySection.Tag</span>
+            <h2 class="section-title">@Model.EnquirySection.Heading</h2>
+        </div>
+        <div class="form-card" style="margin: 0 auto;">
+            @await Html.PartialAsync("_EnquiryFormStatus")
+
+            <form method="post" action="@Model.EnquirySection.Action" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="hp-field" aria-hidden="true">
+                    <label asp-for="Enquiry.Honeypot">Leave this blank</label>
+                    <input asp-for="Enquiry.Honeypot" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.FullName">Full name <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.FullName" required />
+                        <span asp-validation-for="Enquiry.FullName"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Email">Email <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Email" type="email" required />
+                        <span asp-validation-for="Enquiry.Email"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Phone">Phone <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Phone" type="tel" required />
+                        <span asp-validation-for="Enquiry.Phone"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Company">Company</label>
+                        <input class="form-control" asp-for="Enquiry.Company" />
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Configuration">Plan</label>
+                        <select class="form-control" asp-for="Enquiry.Configuration">
+                            <option value="">Select a plan</option>
+                            @foreach (var opt in Model.EnquirySection.PlanOptions)
+                            {
+                                <option value="@opt">@opt</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.StorageAndMemory">Expected storage and memory needs (optional)</label>
+                        <input class="form-control" asp-for="Enquiry.StorageAndMemory" />
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="form-label" asp-for="Enquiry.Message">Message</label>
+                        <textarea class="form-control" asp-for="Enquiry.Message"></textarea>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="check-label">
+                            <input type="checkbox" asp-for="Enquiry.Consent" />
+                            <span>I would like to be contacted about my enquiry, and to receive offers and promotions from SuperWindowsServers by email and WhatsApp.</span>
+                        </label>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <button type="submit" class="btn btn-primary-scs"><span>@Model.EnquirySection.SubmitButtonText</span><svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

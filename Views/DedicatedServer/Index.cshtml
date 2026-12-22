@@ -1,0 +1,13 @@
+@model SuperWindowsServer.ViewModels.DedicatedPageViewModel
+
+@await Html.PartialAsync("_Hero", Model.Hero)
+@await Html.PartialAsync("_KeyBenefits", Model.BenefitsSection)
+@await Html.PartialAsync("_PricingSection", Model.Pricing)
+@await Html.PartialAsync("_VpsCalculator", Model.Calculator)
+@await Html.PartialAsync("~/Views/DedicatedServer/_DedicatedManagementStrip.cshtml")
+@await Html.PartialAsync("~/Views/DedicatedServer/_DedicatedFeatureTabs.cshtml", Model.FeatureTabs)
+@await Html.PartialAsync("~/Views/DedicatedServer/_DedicatedComparisonTable.cshtml")
+@await Html.PartialAsync("_FaqAccordion", Model.Faqs)
+@await Html.PartialAsync("_CtaBanner", Model.FinalCta)
+@await Html.PartialAsync("~/Views/DedicatedServer/_DedicatedEnquirySection.cshtml", Model)
+@await Html.PartialAsync("~/Views/DedicatedServer/_DedicatedClients.cshtml")

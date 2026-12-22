@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 70" width="210" height="70">
+  <ellipse cx="105" cy="24" rx="34" ry="16" fill="none" stroke="#002C5F" stroke-width="3.2"/>
+  <path d="M89 35 L97 13 L103 13 L99 24 L111 21 L115 13 L121 13 L113 35 L107 35 L110 26 L98 29 L95 35 Z" fill="#002C5F"/>
+  <text x="105" y="59" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#002C5F" letter-spacing="2">HYUNDAI</text>
+</svg>

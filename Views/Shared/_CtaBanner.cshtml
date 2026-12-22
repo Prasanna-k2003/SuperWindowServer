@@ -1,0 +1,32 @@
+@model SuperWindowsServer.Models.Content.CtaBannerModel
+@{
+    var phoneDigits = new string((Model.Phone ?? "917401666633").Where(char.IsDigit).ToArray());
+    var pathLower = Context.Request.Path.Value?.TrimEnd('/').ToLowerInvariant() ?? "";
+    var rawWaMessage = pathLower switch
+    {
+        "/server-management" => "Hello SuperWindowsServers, I would like to know more about your server management options.",
+        "/server-migration" => "Hello SuperWindowsServers, I would like to plan a server migration.",
+        "/contact" => "Hello SuperWindowsServers, I have a question about your services.",
+        "/privacy" or "/terms" => "Hello SuperWindowsServers, I have a question about your policies.",
+        _ => "Hello SuperWindowsServers, I would like to know more about your dedicated servers."
+    };
+    var waUrl = $"https://wa.me/{phoneDigits}?text={Uri.EscapeDataString(rawWaMessage)}";
+    var hasEnquiryForm = pathLower == "" || pathLower == "/windows-dedicated-server" || pathLower == "/server-management" || pathLower == "/server-migration";
+    var getInTouchHref = hasEnquiryForm ? "#enquiry" : "/contact";
+}
+<section class="section section-navy">
+    <div class="container cta-box">
+        <h2>@Model.Heading</h2>
+        <p>@Model.Description</p>
+        <div class="cta-actions">
+            <a class="btn btn-primary-scs" href="@getInTouchHref">
+                <span>Get in touch</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-outline-scs cta-wa-btn" href="@waUrl" target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                <span>WhatsApp us</span>
+            </a>
+        </div>
+    </div>
+</section>

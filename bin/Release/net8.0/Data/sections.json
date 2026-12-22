@@ -1,0 +1,456 @@
+{
+  "vps": {
+    "hero": {
+      "badge": "Windows VPS Hosting",
+      "headline": "Windows VPS Hosting for Applications That Need Their Own Space",
+      "headlineHighlight": "Need Their Own Space",
+      "subHeadline": "Run websites, databases and business software on a private Windows server with its own share of CPU, memory and storage. Pick a plan that fits today and move up when you grow.",
+      "primaryButtonText": "View Plans",
+      "primaryButtonHref": "#plans",
+      "secondaryButtonText": "Talk to an Expert",
+      "secondaryButtonHref": "#enquiry",
+      "visualVariant": "vps",
+      "stepsHeading": "How it works",
+      "trustItems": [
+        "Private server environment",
+        "Free dedicated IP address",
+        "Monthly bandwidth included",
+        "30-day money-back guarantee"
+      ],
+      "heroSteps": [
+        { "title": "Choose your plan", "description": "Pick a size that fits today" },
+        { "title": "We set up your server", "description": "Our team prepares your server" },
+        { "title": "Go live", "description": "Deploy your application and start working" }
+      ]
+    },
+    "benefits": {
+      "tag": "Key Benefits",
+      "heading": "What you get with a Windows VPS",
+      "subheading": "",
+      "items": [
+        { "title": "Resources set aside for you", "description": "Your own allocation of CPU, RAM and disk." },
+        { "title": "A dedicated IP address", "description": "One with every plan." },
+        { "title": "Your firewall, your rules", "description": "You control the firewall for your server." },
+        { "title": "Automatic failover", "description": "Your server moves if the host machine has a problem." },
+        { "title": "See what you use", "description": "Monitor CPU, memory and disk to plan upgrades." },
+        { "title": "Many sites, one server", "description": "Manage multiple domains and large files from one place." }
+      ]
+    },
+    "pricing": {
+      "tag": "Plans & Pricing",
+      "heading": "Windows VPS plans",
+      "intro": "Every plan includes one dedicated IP address and a monthly bandwidth allowance. Need a different size? Ask for a custom package.",
+      "monthlyLabel": "Monthly",
+      "yearlyLabel": "Yearly",
+      "saveBadge": "Save 20%",
+      "highlights": [
+        "Private Windows server",
+        "Monthly bandwidth included",
+        "30-day money-back guarantee"
+      ],
+      "highlightsAriaLabel": "Included with every Windows VPS plan",
+      "currencyNote": "USD prices converted at ₹92.91 = $1 on 27 Nov 2026.",
+      "customBanner": {
+        "heading": "Need a different size?",
+        "description": "Ask for a custom package.",
+        "buttonText": "Request a Custom Package",
+        "buttonHref": "#calculator"
+      }
+    },
+    "calculator": {
+      "tag": "Custom Sizing",
+      "heading": "Build your package",
+      "cpuLabel": "Dedicated vCPU cores",
+      "cpuInitialValue": "2 vCPUs",
+      "cpuTicks": [ "2 vCPUs", "4 vCPUs", "6 vCPUs", "8 vCPUs" ],
+      "ramLabel": "RAM",
+      "ramInitialValue": "4 GB RAM",
+      "ramTicks": [ "4 GB", "8 GB", "16 GB", "32 GB" ],
+      "diskLabel": "Disk space",
+      "diskInitialValue": "50 GB",
+      "diskTicks": [ "50 GB", "100 GB", "200 GB", "400 GB" ],
+      "estimateLabel": "Custom package",
+      "defaultPlanName": "Custom",
+      "initialPrice": "INR 1,849",
+      "initialPricePeriod": "/ month",
+      "initialIncludes": "Includes 2 vCPU, 4 GB RAM, 50 GB disk and 4 TB bandwidth.",
+      "deployButtonText": "Deploy this configuration",
+      "baseNote": "Every plan includes one dedicated IP address and monthly bandwidth."
+    },
+    "managementTabs": {
+      "managementTabLabel": "Server Management",
+      "migrationTabLabel": "Server Migration",
+      "eyebrow": "MANAGEMENT LEVEL",
+      "heading": "Choose Your Level of Management",
+      "subtitle": "Select between your own administrative control or our team's engineering support.",
+      "selfManaged": {
+        "tag": "Self Managed",
+        "title": "You Hold the Keys",
+        "description": "You install and run your own server. Full administrator control and your own schedule for updates.",
+        "items": [
+          "Full administrator access",
+          "Your own software installation",
+          "Your own updates and schedule",
+          "Support when you ask for it"
+        ],
+        "buttonText": "Contact Support",
+        "buttonHref": "#enquiry"
+      },
+      "fullyManaged": {
+        "tag": "Fully Managed",
+        "title": "Our Team Runs Your Server",
+        "description": "Our team runs your server for you: setup, updates, security checks and troubleshooting.",
+        "items": [
+          "Setup and reinstallation",
+          "OS updates and patches",
+          "Security checks and investigation",
+          "Network and hardware issue investigation"
+        ],
+        "buttonText": "Explore Server Management",
+        "buttonHref": "/server-management"
+      },
+      "migration": {
+        "tag": "Support server migration",
+        "heading": "Support server migration",
+        "intro": "Move to your new Windows server without the guesswork. We plan the move, copy your data, test everything and help you switch over, so your business keeps running.",
+        "phoneHeading": "Direct phone support",
+        "phone": "+91 7401 6666 33",
+        "phoneHref": "tel:+917401666633",
+        "emailHeading": "Email",
+        "emailLocation": "Chennai, India",
+        "emailHref": "#enquiry",
+        "calloutTitle": "Need a complete website or server transfer?",
+        "calloutText": "We reduce the risk by planning first, copying data safely, testing on the new server before you switch, and keeping your old server in place until you are happy.",
+        "calloutButtonText": "Request a Migration",
+        "calloutButtonHref": "#enquiry",
+        "stepsHeading": "How our migration process works",
+        "steps": [
+          { "title": "Assessment and planning", "description": "We review your current server, websites, databases and email accounts. Together we agree the scope, the timing of the switch and any risks that could affect your site." },
+          { "title": "Preparation and testing", "description": "We build the new server and copy your data to it, without changing the live site. We test pages, forms, databases and email on the new server before anyone uses it." },
+          { "title": "Switch", "description": "At the time we agreed, we help you point your domain to the new server. You approve the switch before it takes place." },
+          { "title": "Verification and support", "description": "We check that your websites, databases and email are working after the switch. If something needs attention, we respond and resolve it with you." }
+        ]
+      }
+    },
+    "cta": {
+      "heading": "Ready for your own Windows server?",
+      "description": "Choose a plan, or tell us what you run and we will suggest one.",
+      "primaryButtonText": "View Plans",
+      "primaryButtonHref": "#plans",
+      "secondaryButtonText": "Contact Sales",
+      "secondaryButtonHref": "#enquiry"
+    },
+    "enquiry": {
+      "tag": "Get Started",
+      "heading": "Tell us what you need",
+      "action": "/enquiry/vps",
+      "submitButtonText": "Get Started",
+      "planOptions": [ "Starter", "Business", "Pro", "Max", "Custom" ]
+    }
+  },
+  "cloud": {
+    "hero": {
+      "badge": "Cloud Servers",
+      "headline": "Cloud Servers That Grow With Your Traffic",
+      "headlineHighlight": "With Your Traffic",
+      "subHeadline": "Add resources to your server when your website or application needs them. Choose memory and processing power that suit your workload.",
+      "primaryButtonText": "Request a Quote",
+      "primaryButtonHref": "#enquiry",
+      "secondaryButtonText": "Talk to an Expert",
+      "secondaryButtonHref": "#enquiry",
+      "visualVariant": "cloud",
+      "stepsHeading": "How it works",
+      "trustItems": [
+        "Resources scale on demand",
+        "Instant storage allocation",
+        "99.999% uptime SLA",
+        "Multi-account management"
+      ],
+      "heroSteps": [
+        { "title": "Select your tier", "description": "Start with Starter, Growth, or Scale cloud." },
+        { "title": "We provision your instance", "description": "Built on isolated, non-shared infrastructure." },
+        { "title": "Expand anytime", "description": "Add capacity without migrating servers." }
+      ]
+    },
+    "benefits": {
+      "tag": "Key Benefits",
+      "heading": "Built for growing workloads",
+      "subheading": "",
+      "items": [
+        { "title": "Elastic capacity", "description": "Increase compute and memory as visitor demand rises." },
+        { "title": "On-demand storage", "description": "Provision additional disk capacity immediately when required." },
+        { "title": "Isolated infrastructure", "description": "Workloads run on non-shared physical hosts." },
+        { "title": "Multi-site hosting", "description": "Organise several client properties under one plan." },
+        { "title": "No hardware purchase", "description": "Avoid capital hardware costs while keeping administrative reach." },
+        { "title": "Custom rule sets", "description": "Define network filtering tailored to each deployment." }
+      ]
+    },
+    "pricing": {
+      "tag": "Packages",
+      "heading": "Cloud server packages",
+      "intro": "",
+      "monthlyLabel": "Monthly",
+      "yearlyLabel": "Yearly",
+      "saveBadge": "Save 20%",
+      "showBillingToggle": true,
+      "highlights": [
+        "Dedicated hardware",
+        "Free dedicated IP with every package",
+        "Automatic failover"
+      ],
+      "highlightsAriaLabel": "Included with every cloud server package",
+      "customBanner": {
+        "heading": "Need a larger or different cloud server?",
+        "description": "Tell us the memory, processing power and storage you need. We will prepare a quote for your configuration.",
+        "buttonText": "Request a Custom Package",
+        "buttonHref": "#enquiry"
+      }
+    },
+    "calculator": {
+      "mode": "cloud",
+      "tag": "Custom Sizing",
+      "heading": "Build your package",
+      "cpuLabel": "vCPU cores",
+      "cpuInitialValue": "1 cores",
+      "cpuSteps": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 ],
+      "cpuTicks": [ "1 core", "4 cores", "8 cores", "16 cores" ],
+      "ramLabel": "RAM",
+      "ramInitialValue": "1 GB RAM",
+      "ramSteps": [ 1, 2, 4, 8, 12, 16, 24, 32, 48, 64 ],
+      "ramTicks": [ "1 GB", "16 GB", "32 GB", "64 GB" ],
+      "diskLabel": "Storage",
+      "diskInitialValue": "10 GB",
+      "diskSteps": [ 10, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000 ],
+      "diskTicks": [ "10 GB", "250 GB", "500 GB", "1000 GB" ],
+      "estimateLabel": "Custom cloud server",
+      "defaultPlanName": "Request a Quote",
+      "initialPrice": "",
+      "initialPricePeriod": "",
+      "initialIncludes": "Share these sizes and we will prepare a quote.",
+      "deployButtonText": "Deploy this configuration",
+      "baseNote": "Tell us your workload details and our team will prepare a tailored quote."
+    },
+    "cta": {
+      "heading": "Ready to grow your cloud server?",
+      "description": "Tell us the memory, processing power and storage you need, and we will prepare a quote.",
+      "primaryButtonText": "Chat on WhatsApp",
+      "primaryButtonHref": "#enquiry",
+      "secondaryButtonText": "Call +91 7401 6666 33",
+      "secondaryButtonHref": "tel:+917401666633",
+      "whatsAppMessage": "Hello CELEXSA, I would like a quote for a cloud server."
+    },
+    "enquiry": {
+      "tag": "Get Started",
+      "heading": "Request a cloud server quote",
+      "action": "/enquiry/cloud",
+      "submitButtonText": "Request a Quote",
+      "planOptions": []
+    }
+  },
+  "dedicated": {
+    "hero": {
+      "badge": "Windows Dedicated Server",
+      "headline": "Windows Dedicated Servers: A Whole Physical Machine, Rented Only to You",
+      "headlineHighlight": "Rented Only to You",
+      "subHeadline": "No other customer shares your hardware. Choose your processor, memory and storage, and run your most demanding Windows workloads on a server that belongs to you.",
+      "primaryButtonText": "View Servers",
+      "primaryButtonHref": "#plans",
+      "secondaryButtonText": "Talk to an Expert",
+      "secondaryButtonHref": "#enquiry",
+      "visualVariant": "dedicated",
+      "stepsHeading": "How it works",
+      "trustItems": [
+        "Single-tenant physical hardware",
+        "2 free IP addresses",
+        "Custom hardware options",
+        "30-day money-back guarantee"
+      ],
+      "heroSteps": [
+        { "title": "Pick a server or request a custom build.", "description": "Choose from four plans or ask for custom components." },
+        { "title": "We prepare and set up the server.", "description": "Your hardware and operating system are prepared." },
+        { "title": "You receive access and move in,", "description": "with help from our team if you want it." }
+      ]
+    },
+    "benefits": {
+      "tag": "Key Benefits",
+      "heading": "What you get with a dedicated server",
+      "subheading": "",
+      "items": [
+        { "title": "Single-tenant machine", "description": "No other customer shares your processor, memory, or drives." },
+        { "title": "Dual-drive resilience", "description": "Storage runs across two drives for continuous availability." },
+        { "title": "Two included IPs", "description": "Two dedicated IP addresses come with every server tier." },
+        { "title": "Customisable parts", "description": "Select the hardware components and OS edition you require." },
+        { "title": "Hardware upgrades", "description": "Step up to higher capacity as demands expand." },
+        { "title": "Multiple databases", "description": "Host several databases concurrently on one physical machine." }
+      ]
+    },
+    "pricing": {
+      "tag": "Plans & Pricing",
+      "heading": "Dedicated server plans",
+      "intro": "",
+      "monthlyLabel": "Monthly",
+      "yearlyLabel": "Yearly",
+      "saveBadge": "Save 20%",
+      "showBillingToggle": true,
+      "highlights": [
+        "Entire server for one customer",
+        "Mirrored disks (RAID 1)",
+        "99.9% uptime target"
+      ],
+      "highlightsAriaLabel": "Included with every dedicated server",
+      "currencyNote": "USD prices converted at ₹92.91 = $1 on 27 Nov 2026.",
+      "customBanner": {
+        "heading": "Need different hardware?",
+        "description": "The operating system and components can be chosen to suit your needs. Ask us for a custom build.",
+        "buttonText": "Request a Custom Package",
+        "buttonHref": "#calculator"
+      }
+    },
+    "calculator": {
+      "mode": "dedicated",
+      "tag": "Custom Sizing",
+      "heading": "Build your package",
+      "cpuLabel": "Dedicated CPU cores",
+      "cpuInitialValue": "2 cores",
+      "cpuSteps": [ 2, 4 ],
+      "cpuTicks": [ "2 cores", "4 cores" ],
+      "ramLabel": "RAM",
+      "ramInitialValue": "4 GB RAM",
+      "ramSteps": [ 4, 8, 16 ],
+      "ramTicks": [ "4 GB", "8 GB", "16 GB" ],
+      "diskLabel": "Bandwidth",
+      "diskInitialValue": "5 TB",
+      "diskSteps": [ 5, 10, 15 ],
+      "diskTicks": [ "5 TB", "10 TB", "15 TB" ],
+      "estimateLabel": "Matching plan",
+      "defaultPlanName": "Basic",
+      "initialPrice": "INR 13,008",
+      "initialPricePeriod": "/ month",
+      "initialIncludes": "Includes 2 cores, 4 GB RAM, 5 TB bandwidth and 2 free IPs.",
+      "deployButtonText": "Deploy this configuration",
+      "baseNote": "Every dedicated plan includes two free IP addresses and RAID 1 storage."
+    },
+    "cta": {
+      "heading": "Ready for your own dedicated server?",
+      "description": "Choose a plan, or tell us what you run and we will suggest one.",
+      "primaryButtonText": "Chat on WhatsApp",
+      "primaryButtonHref": "#enquiry",
+      "secondaryButtonText": "Call +91 7401 6666 33",
+      "secondaryButtonHref": "tel:+917401666633",
+      "whatsAppMessage": "Hello CELEXSA, I would like to know more about your Windows Dedicated Server plans."
+    },
+    "enquiry": {
+      "tag": "Get Started",
+      "heading": "Tell us about your server needs",
+      "action": "/enquiry/dedicated",
+      "submitButtonText": "Request a Quote",
+      "planOptions": [ "Basic", "SME", "Professional", "Corporate", "Custom build" ]
+    }
+  },
+  "management": {
+    "hero": {
+      "badge": "Managed Server Support",
+      "headline": "Your Windows Server, Looked After by People Who Know It",
+      "headlineHighlight": "People Who Know It",
+      "subHeadline": "Spend your time on your business, not on patches and server problems. Tell us what you run and we will recommend the right level of help.",
+      "primaryButtonText": "Get a Management Plan",
+      "primaryButtonHref": "#support-levels",
+      "secondaryButtonText": "Talk to a Server Engineer",
+      "secondaryButtonHref": "#enquiry",
+      "visualVariant": "management",
+      "stepsHeading": "How it works",
+      "trustItems": [
+        "Windows Server care",
+        "Run by CELEXSA",
+        "Direct phone support"
+      ],
+      "heroSteps": [
+        { "title": "Tell us about your server", "description": "Share what you run and what you need" },
+        { "title": "We recommend a plan", "description": "Match the right level of help" },
+        { "title": "We start and report back", "description": "Clear updates on what we did" }
+      ]
+    },
+    "benefits": {
+      "tag": "COMPREHENSIVE CARE",
+      "heading": "What We Take Care Of",
+      "subheading": "",
+      "items": [
+        { "title": "Setup and configuration", "description": "Getting your Windows server configured and reinstalling when required." },
+        { "title": "Security hardening", "description": "Locking down services and investigating suspected hacking attempts." },
+        { "title": "Updates and patching", "description": "Core operating system updates and patches applied to keep the server current." },
+        { "title": "Firewall setup", "description": "Initial installation and baseline firewall rules for your server." },
+        { "title": "Network and hardware issues", "description": "Investigating network and hardware faults and working toward resolution." },
+        { "title": "Troubleshooting & incident response", "description": "Diagnosing server issues and restoring normal operation." },
+        { "title": "Software & application support", "description": "Installing and supporting core Windows software packages." },
+        { "title": "Access and login help", "description": "Assisting when you cannot sign in or reach your server." }
+      ]
+    },
+    "cta": {
+      "heading": "Ready to hand over the server work?",
+      "description": "Tell us what you run and we will recommend the right level of help.",
+      "primaryButtonText": "Get a Management Plan",
+      "primaryButtonHref": "#support-levels",
+      "secondaryButtonText": "Talk to a Server Engineer",
+      "secondaryButtonHref": "#enquiry"
+    },
+    "enquiry": {
+      "tag": "EXPERT REVIEW",
+      "heading": "Talk to a server engineer",
+      "action": "/enquiry/management",
+      "submitButtonText": "Request a Callback",
+      "planOptions": [ "Included Support", "Managed Service", "Not sure" ]
+    }
+  },
+  "migration": {
+    "hero": {
+      "badge": "Server Migration",
+      "headline": "Move to Your New Windows Server Without the Guesswork",
+      "headlineHighlight": "Without the Guesswork",
+      "subHeadline": "We plan the move, copy your data, test everything and help you switch over, so your business keeps running.",
+      "primaryButtonText": "Request a Migration",
+      "primaryButtonHref": "#enquiry",
+      "secondaryButtonText": "Talk to a Migration Expert",
+      "secondaryButtonHref": "#enquiry",
+      "visualVariant": "migration",
+      "stepsHeading": "How Our Migration Process Works",
+      "trustItems": [
+        "Planned and tested move",
+        "You approve the final switch",
+        "Your domain and email addresses stay the same"
+      ],
+      "heroSteps": [
+        { "title": "Assessment and plan", "description": "Agree scope and timing" },
+        { "title": "Copy and test", "description": "Transfer and check on new server" },
+        { "title": "Switch and check", "description": "Point domain and check everything" }
+      ]
+    },
+    "benefits": {
+      "tag": "SUPPORTED WORKLOADS",
+      "heading": "What We Can Migrate",
+      "subheading": "",
+      "items": [
+        { "title": "Websites and web applications", "description": "Site files and web applications moved to your new server." },
+        { "title": "Databases", "description": "Structured database exports and imports handled with care." },
+        { "title": "Email accounts (scope agreed with you)", "description": "Mailboxes and account data transferred within an agreed scope." },
+        { "title": "Application settings and configuration files", "description": "Environment settings carried over cleanly." },
+        { "title": "Windows server environments", "description": "Full Windows server workloads migrated safely." },
+        { "title": "Common moves between hosts, shared hosting and servers", "description": "Another host to a Windows VPS, shared hosting to a VPS or dedicated server, or one Windows server to another." }
+      ]
+    },
+    "cta": {
+      "heading": "Ready to move?",
+      "description": "Tell us where your site lives today and we will plan the move.",
+      "primaryButtonText": "Request My Migration Quote",
+      "primaryButtonHref": "#enquiry",
+      "secondaryButtonText": "Talk to a Migration Expert",
+      "secondaryButtonHref": "#enquiry"
+    },
+    "enquiry": {
+      "tag": "SEAMLESS TRANSFER",
+      "heading": "Request a migration",
+      "action": "/enquiry/migration",
+      "submitButtonText": "Request a Migration",
+      "planOptions": [ "Shared hosting", "VPS", "Dedicated server", "Cloud server", "Other" ]
+    }
+  }
+}

@@ -1,0 +1,408 @@
+@model SuperWindowsServer.Models.Plans.PlanItem
+@{
+    var cookieCurr = Context.Request.Cookies["sws_currency"];
+    var isVps = string.Equals(Model.Product, "vps", StringComparison.OrdinalIgnoreCase);
+    var isUsd = string.IsNullOrWhiteSpace(cookieCurr)
+        ? !isVps
+        : string.Equals(cookieCurr, "USD", StringComparison.OrdinalIgnoreCase);
+    var isDedicated = string.Equals(Model.Product, "dedicated", StringComparison.OrdinalIgnoreCase);
+    var isCloud = string.Equals(Model.Product, "cloud", StringComparison.OrdinalIgnoreCase);
+    var isInrPriced = Model.Price.HasValue && Model.Price.Value > 0 && Model.PriceLabel.StartsWith("INR", StringComparison.OrdinalIgnoreCase);
+    var isUsdPriced = isDedicated && Model.Price.HasValue && Model.Price.Value > 0 && Model.PriceLabel.StartsWith("USD", StringComparison.OrdinalIgnoreCase);
+    const decimal usdRate = 92.9139m;
+
+    var monthlyInr = isInrPriced
+        ? Model.Price!.Value
+        : (isUsdPriced ? Math.Round(Model.Price!.Value * usdRate, 0, MidpointRounding.AwayFromZero) : 0m);
+    var yearlyInr = (isInrPriced || isUsdPriced)
+        ? (Model.YearlyPrice ?? Math.Round(monthlyInr * 12m * 0.8m, 0, MidpointRounding.AwayFromZero))
+        : 0m;
+    var yearlyEqInr = (isInrPriced || isUsdPriced)
+        ? (Model.YearlyMonthlyEq ?? Math.Round(yearlyInr / 12m, 0, MidpointRounding.AwayFromZero))
+        : 0m;
+    var fullYearInr = (isInrPriced || isUsdPriced) ? monthlyInr * 12m : 0m;
+
+    var monthlyUsd = isInrPriced
+        ? (Model.PriceUsd ?? Math.Round(monthlyInr / usdRate, 2, MidpointRounding.AwayFromZero))
+        : (isUsdPriced ? Model.Price!.Value : 0m);
+    var yearlyUsd = isInrPriced
+        ? (Model.YearlyPriceUsd ?? Math.Round(yearlyInr / usdRate, 2, MidpointRounding.AwayFromZero))
+        : (isUsdPriced ? Math.Round(monthlyUsd * 12m * 0.8m, 0, MidpointRounding.AwayFromZero) : 0m);
+    var yearlyEqUsd = isInrPriced
+        ? (Model.YearlyMonthlyEqUsd ?? Math.Round(yearlyEqInr / usdRate, 2, MidpointRounding.AwayFromZero))
+        : (isUsdPriced ? Math.Round(yearlyUsd / 12m, 0, MidpointRounding.AwayFromZero) : 0m);
+    var fullYearUsd = isInrPriced
+        ? Math.Round(fullYearInr / usdRate, 2, MidpointRounding.AwayFromZero)
+        : (isUsdPriced ? monthlyUsd * 12m : 0m);
+
+    var monthlyInrLabel = isInrPriced
+        ? Model.PriceLabel
+        : (isUsdPriced ? "INR " + monthlyInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
+    var monthlyUsdLabel = isInrPriced
+        ? ((isCloud || isDedicated) ? "USD " + monthlyUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "$" + monthlyUsd.ToString("0.00"))
+        : (isUsdPriced ? "USD " + monthlyUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
+
+    var yearlyInrLabel = (isInrPriced || isUsdPriced) ? "INR " + yearlyInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel;
+    var yearlyUsdLabel = isInrPriced
+        ? ((isCloud || isDedicated) ? "USD " + yearlyUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "$" + yearlyUsd.ToString("0.00"))
+        : (isUsdPriced ? "USD " + yearlyUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
+
+    var eqInrLabel = isDedicated
+        ? "Billed " + yearlyInrLabel + " / year"
+        : (isCloud
+            ? "INR " + yearlyEqInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " per month"
+            : (isInrPriced ? "Billed " + yearlyInrLabel + " / year" : ""));
+    var eqUsdLabel = isDedicated
+        ? "Billed " + yearlyUsdLabel + " / year"
+        : (isCloud
+            ? "USD " + yearlyEqUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " per month"
+            : (isInrPriced ? "Billed " + yearlyUsdLabel + " / year" : ""));
+
+    var saveInr = (isInrPriced || isUsdPriced) ? (monthlyInr * 12m) - yearlyInr : 0m;
+    var saveUsd = (isInrPriced || isUsdPriced) ? (monthlyUsd * 12m) - yearlyUsd : 0m;
+    var saveInrLabel = (isInrPriced || isUsdPriced)
+        ? "Pay yearly to save INR " + saveInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
+        : "";
+    var saveUsdLabel = isInrPriced
+        ? ((isCloud || isDedicated)
+            ? "Pay yearly to save USD " + saveUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
+            : "Pay yearly to save $" + saveUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)")
+        : (isUsdPriced
+            ? "Pay yearly to save USD " + saveUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
+            : "");
+    var yearlySaveInrLabel = isDedicated ? "Save INR " + saveInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)" : "Save 20%";
+    var yearlySaveUsdLabel = isDedicated ? "Save USD " + saveUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)" : "Save 20%";
+
+    var hasOriginalPrice = (isVps || isDedicated) && Model.OriginalPrice.HasValue && Model.OriginalPrice.Value > 0m;
+    var origInr = hasOriginalPrice
+        ? (isUsdPriced ? Math.Round(Model.OriginalPrice!.Value * usdRate, 0, MidpointRounding.AwayFromZero) : Model.OriginalPrice!.Value)
+        : 0m;
+    var origUsd = hasOriginalPrice
+        ? (isUsdPriced
+            ? Model.OriginalPrice!.Value
+            : (isDedicated
+                ? Math.Round(monthlyUsd / 0.8m, 2, MidpointRounding.AwayFromZero)
+                : Math.Round(origInr / usdRate, 2, MidpointRounding.AwayFromZero)))
+        : 0m;
+    var origInrLabel = hasOriginalPrice ? "INR " + origInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "";
+    var origUsdLabel = hasOriginalPrice
+        ? (isDedicated
+            ? "USD " + origUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture)
+            : (isCloud
+                ? "USD " + origUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
+                : "$" + origUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)))
+        : "";
+    var yearlyOrigInrLabel = (hasOriginalPrice && isDedicated) ? "INR " + Math.Round(yearlyInr / 0.8m, 0, MidpointRounding.AwayFromZero).ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "";
+    var yearlyOrigUsdLabel = (hasOriginalPrice && isDedicated) ? "USD " + Math.Round(yearlyUsd / 0.8m, 2, MidpointRounding.AwayFromZero).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "";
+
+    var hasCurrencyPricing = isInrPriced || isUsdPriced;
+    var displayLabel = (isUsd && hasCurrencyPricing) ? monthlyUsdLabel : monthlyInrLabel;
+    var supportsBillingToggle = (isVps && isInrPriced) || isUsdPriced || (isCloud && isInrPriced) || (isDedicated && isInrPriced);
+    var planKey = Model.Name.Trim().ToLowerInvariant();
+    var cardBtnClass = "btn btn-primary-scs btn-block";
+    var ipCount = (planKey == "pro" || planKey == "max") ? "2" : "1";
+    var multiSiteIncluded = planKey == "business" || planKey == "pro" || planKey == "max";
+    var priorityIncluded = planKey == "pro" || planKey == "max";
+    var customOptionIncluded = planKey == "max";
+}
+<article class="plan-card @((isDedicated || isCloud) ? "plan-card-merged" : "")" data-vps-plan-card="@(supportsBillingToggle ? "true" : "false")">
+    <h3 class="plan-name">@Model.Name</h3>
+    <div class="plan-price-wrap">
+        @if (hasOriginalPrice)
+        {
+            <div class="plan-original-price" data-orig-inr="@origInrLabel" data-orig-usd="@origUsdLabel" @if (!string.IsNullOrEmpty(yearlyOrigInrLabel)) { <text>data-yearly-orig-inr="@yearlyOrigInrLabel" data-yearly-orig-usd="@yearlyOrigUsdLabel"</text> }>@(isUsd ? origUsdLabel : origInrLabel)</div>
+        }
+        <div class="plan-price-row">
+            <div class="plan-price"
+                 @if (hasCurrencyPricing)
+                 {
+                     <text>data-inr-price="@monthlyInr"
+                     data-inr-label="@monthlyInrLabel"
+                     data-usd-label="@monthlyUsdLabel"
+                     data-yearly-inr-label="@yearlyInrLabel"
+                     data-yearly-usd-label="@yearlyUsdLabel"</text>
+                 }>@displayLabel</div>
+            @if (!string.IsNullOrWhiteSpace(Model.PricePeriod))
+            {
+                <span class="plan-period"
+                      @if (supportsBillingToggle)
+                      {
+                          <text>data-monthly-period="@Model.PricePeriod" data-yearly-period="per year"</text>
+                      }>@Model.PricePeriod</span>
+            }
+        @if (supportsBillingToggle)
+        {
+            @if (isDedicated)
+            {
+                <span class="ded-save-inline">Save 20%</span>
+            }
+        }
+        </div>
+        @if (supportsBillingToggle)
+        {
+            @if (isDedicated)
+            {
+                <p class="ded-card-billing-copy">Pay monthly or yearly (20% off yearly). Dedicated hardware and two free IP addresses included.</p>
+            }
+            else
+            {
+                <div class="plan-monthly-meta" data-monthly-meta>
+                    <span class="plan-save-pill" data-save-inr="@saveInrLabel" data-save-usd="@saveUsdLabel">@(isUsd ? saveUsdLabel : saveInrLabel)</span>
+                </div>
+                <div class="plan-yearly-meta" data-yearly-meta hidden>
+                    <div class="plan-yearly-eq" data-eq-inr="@eqInrLabel" data-eq-usd="@eqUsdLabel">@(isUsd ? eqUsdLabel : eqInrLabel)</div>
+                    <span class="plan-save-pill">Save 20%</span>
+                </div>
+            }
+        }
+    </div>
+
+    @if (isVps || isDedicated || isCloud)
+    {
+        <div class="plan-specs-box">
+            @foreach (var spec in Model.Specs)
+            {
+                var keyLower = spec.Key.ToLowerInvariant();
+                if (isDedicated && keyLower.Contains("free ip"))
+                {
+                    continue;
+                }
+                var displaySpecKey = (isVps && keyLower == "cpu") ? "Processor" : spec.Key;
+                var isProcessorSpec = (isVps || isDedicated) && (keyLower.Contains("processor") || keyLower == "cpu");
+                var isBandwidthSpec = (isVps || isDedicated) && keyLower.Contains("bandwidth");
+                var isRow2Spec = (isVps || isDedicated) && !isProcessorSpec && !isBandwidthSpec;
+                var cellRoleClass = isProcessorSpec
+                    ? "plan-spec-cell-full plan-spec-cell-processor"
+                    : (isBandwidthSpec
+                        ? "plan-spec-cell-full plan-spec-cell-bandwidth"
+                        : (isRow2Spec ? "plan-spec-cell-row2" : ""));
+                <div class="plan-spec-cell @cellRoleClass">
+                    <span class="plan-spec-cell-label">
+                        @if (keyLower.Contains("cpu") || keyLower.Contains("processor") || keyLower.Contains("hardware"))
+                        {
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+                        }
+                        else if (keyLower.Contains("ram") || keyLower.Contains("memory"))
+                        {
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19v-3M10 19v-3M14 19v-3M18 19v-3M8 11V9M16 11V9M12 11V9M2 15h20M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></svg>
+                        }
+                        else if (keyLower.Contains("disk") || keyLower.Contains("storage"))
+                        {
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+                        }
+                        else if (keyLower.Contains("ip"))
+                        {
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                        }
+                        else
+                        {
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                        }
+                        <span>@displaySpecKey</span>
+                    </span>
+                    <span class="plan-spec-cell-val">@spec.Value</span>
+                </div>
+            }
+        </div>
+
+        @if (isVps)
+        {
+            <ul class="plan-features-list">
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Dedicated IP address: <strong>@ipCount</strong></span>
+                </li>
+            <li>
+                <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Firewall control: <strong>you set the rules</strong></span>
+            </li>
+            <li>
+                <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Automatic failover: <strong class="plan-feat-included">included</strong></span>
+            </li>
+            <li>
+                <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Resource scaling: <strong>upgrade anytime</strong></span>
+            </li>
+            <li>
+                <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Support: <strong>on request</strong></span>
+            </li>
+            <li>
+                <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Usage visibility: <strong>CPU, memory and disk</strong></span>
+            </li>
+            <li class="@(multiSiteIncluded ? "" : "is-excluded")">
+                @if (multiSiteIncluded)
+                {
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Multiple websites on one server: <strong class="plan-feat-included">included</strong></span>
+                }
+                else
+                {
+                    <span class="plan-feat-dash" aria-hidden="true">&mdash;</span>
+                    <span>Multiple websites on one server: not included</span>
+                }
+            </li>
+            <li class="@(priorityIncluded ? "" : "is-excluded")">
+                @if (priorityIncluded)
+                {
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Priority support: <strong class="plan-feat-included">included</strong></span>
+                }
+                else
+                {
+                    <span class="plan-feat-dash" aria-hidden="true">&mdash;</span>
+                    <span>Priority support: not included</span>
+                }
+            </li>
+            <li class="@(customOptionIncluded ? "" : "is-excluded")">
+                @if (customOptionIncluded)
+                {
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Custom package option: <strong class="plan-feat-included">included</strong></span>
+                }
+                else
+                {
+                    <span class="plan-feat-dash" aria-hidden="true">&mdash;</span>
+                    <span>Custom package option: not included</span>
+                }
+            </li>
+        </ul>
+        }
+        else if (isDedicated)
+        {
+            var dRam = Model.Specs.TryGetValue("RAM", out var ramVal) ? ramVal : "8 GB";
+            var dStorage = Model.Specs.TryGetValue("Storage", out var storVal) ? storVal : "2 x 500 GB SATA hard disks";
+            var dBw = Model.Specs.TryGetValue("Bandwidth", out var bwVal) ? bwVal : "5 TB";
+            <ul class="plan-features-list ded-feat-list">
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></span>
+                    <span>4 cores Intel quad-core processors</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-3M10 19v-3M14 19v-3M18 19v-3M8 11V9M16 11V9M12 11V9M2 15h20M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></svg></span>
+                    <span>@dRam RAM Powered server</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg></span>
+                    <span>@dStorage</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></span>
+                    <span>@dBw bandwidth per month</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+                    <span>1 Gbps port speed</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+                    <span>2 dedicated IP addresses</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+                    <span>ASP.NET, ASP.NET Core and .NET support</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+                    <span>MSSQL Express and MySQL database</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></span>
+                    <span>Full administrator access</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span>
+                    <span>Management services available</span>
+                </li>
+                <li>
+                    <span class="ded-feat-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <span>Firewall control, as set by you</span>
+                </li>
+            </ul>
+        }
+        else if (isCloud)
+        {
+            <ul class="plan-features-list">
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Dedicated IP: <strong>1 with every package</strong></span>
+                </li>
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Firewall control: <strong>you set the rules</strong></span>
+                </li>
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Automatic failover: <strong class="plan-feat-included">included</strong></span>
+                </li>
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Multiple client accounts: <strong class="plan-feat-included">included</strong></span>
+                </li>
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>Resource scaling: <strong>add as traffic grows</strong></span>
+                </li>
+                <li>
+                    <svg class="plan-feat-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span>30-day money-back guarantee</span>
+                </li>
+            </ul>
+        }
+    }
+    else
+    {
+        <ul class="plan-specs">
+            @foreach (var spec in Model.Specs)
+            {
+                var keyLower = spec.Key.ToLowerInvariant();
+                <li>
+                    <span class="plan-spec-label">
+                        <span class="spec-icon-box" aria-hidden="true">
+                            @if (keyLower.Contains("cpu") || keyLower.Contains("processor"))
+                            {
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+                            }
+                            else if (keyLower.Contains("ram") || keyLower.Contains("memory"))
+                            {
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v-3M10 19v-3M14 19v-3M18 19v-3M8 11V9M16 11V9M12 11V9M2 15h20M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z"/></svg>
+                            }
+                            else if (keyLower.Contains("disk") || keyLower.Contains("storage"))
+                            {
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+                            }
+                            else
+                            {
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                            }
+                        </span>
+                        <span>@spec.Key</span>
+                    </span>
+                    <span class="plan-spec-val">@spec.Value</span>
+                </li>
+            }
+        </ul>
+    }
+
+    @if (isDedicated)
+    {
+        var btnCpu = Model.Specs.TryGetValue("Processor", out var bProc) ? bProc : "4 cores (Intel quad-core)";
+        var btnRam = Model.Specs.TryGetValue("RAM", out var bRam) ? bRam : "8 GB";
+        var btnStorage = Model.Specs.TryGetValue("Storage", out var bStor) ? bStor : "2 x 500 GB SATA hard disks";
+        var btnBw = Model.Specs.TryGetValue("Bandwidth", out var bBw) ? bBw : "5 TB";
+        var btnIps = Model.Specs.TryGetValue("Free IPs", out var bIps) ? bIps : "2";
+        <a class="@cardBtnClass" href="/contact#contact-enquiry" data-select-plan="@Model.Name" data-inr-monthly="@monthlyInrLabel" data-inr-yearly="@yearlyInrLabel" data-usd-monthly="@monthlyUsdLabel" data-usd-yearly="@yearlyUsdLabel" data-plan-cpu="@btnCpu" data-plan-ram="@btnRam" data-plan-storage="@btnStorage" data-plan-bandwidth="@btnBw" data-plan-ips="@btnIps" data-plan-raid="RAID 1 mirrored storage">
+            <span>@Model.ButtonText</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+    }
+    else
+    {
+        <a class="@cardBtnClass" href="#enquiry" data-select-plan="@Model.Name">
+            <span>@Model.ButtonText</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+    }
+</article>

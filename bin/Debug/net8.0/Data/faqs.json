@@ -1,0 +1,214 @@
+{
+  "vps": [
+    {
+      "category": "General",
+      "question": "What is a Windows VPS?",
+      "answer": "It is a virtual server that runs Windows. A powerful physical machine is divided into separate private servers, so you get your own allocation of CPU, memory and disk instead of sharing everything with other websites."
+    },
+    {
+      "category": "Technical",
+      "question": "Can I run my ASP.NET application on it?",
+      "answer": "ASP.NET applications are built for Windows Server, so a Windows VPS is a natural fit. Send us your framework and database details and we will check compatibility before you buy."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Can I upgrade later?",
+      "answer": "Yes. You can move to a higher plan at any time."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Is there a money-back guarantee?",
+      "answer": "Yes. We offer a 30-day risk-free money-back guarantee. Ask our team for the full terms."
+    },
+    {
+      "category": "Support",
+      "question": "Who sets up my server?",
+      "answer": "Our team does. We can also help with updates, patches and basic firewall setup. For deeper, ongoing care see Server Management.",
+      "linkText": "Server Management",
+      "linkUrl": "/server-management"
+    },
+    {
+      "category": "Technical",
+      "question": "Do I get a dedicated IP address?",
+      "answer": "Yes, one with every plan."
+    },
+    {
+      "category": "Technical",
+      "question": "Can I choose my own firewall rules?",
+      "answer": "Yes. Firewall control is yours."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Can I get a custom package?",
+      "answer": "Yes. Ask for a custom package if you need a different size."
+    },
+    {
+      "category": "Support",
+      "question": "Can I use Fully managed support later?",
+      "answer": "Yes. You can move to Fully managed support when you need it."
+    },
+    {
+      "category": "General",
+      "question": "Is my VPS private?",
+      "answer": "Your server has its own allocation of CPU, memory and disk, and it is not shared with other customers' sites."
+    }
+  ],
+  "dedicated": [
+    {
+      "category": "General",
+      "question": "What is a Windows dedicated server?",
+      "answer": "A physical server rented only to you, running Windows Server."
+    },
+    {
+      "category": "General",
+      "question": "How is it different from a VPS?",
+      "answer": "A VPS is a private slice of a shared machine. A dedicated server is the whole machine."
+    },
+    {
+      "category": "Technical",
+      "question": "Can I choose the hardware?",
+      "answer": "Yes. Components and operating system can be chosen to suit your needs."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Can I move to higher hardware later?",
+      "answer": "Yes. Move to a higher plan or request a hardware upgrade."
+    },
+    {
+      "category": "Support",
+      "question": "Do you offer management services?",
+      "answer": "Yes. Management services are available so you do not have to handle every server task."
+    },
+    {
+      "category": "Technical",
+      "question": "How many IP addresses do I get?",
+      "answer": "Two dedicated IP addresses are provided on every dedicated server tier."
+    },
+    {
+      "category": "Technical",
+      "question": "What happens if one disk fails?",
+      "answer": "Because two drives run in a mirrored RAID 1 array, your system keeps running from the healthy drive."
+    },
+    {
+      "category": "Technical",
+      "question": "Does it have DDoS protection?",
+      "answer": "Yes. DDoS mitigation helps keep your dedicated server reachable during traffic floods."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Can I get a custom build?",
+      "answer": "Yes. Ask for the processor, memory, storage and bandwidth you need."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "What is the refund policy on dedicated plans?",
+      "answer": "Dedicated plans carry a 30-day refund window; ask our team for terms."
+    }
+  ],
+  "cloud": [
+    {
+      "category": "General",
+      "question": "What is a cloud server?",
+      "answer": "A server built on dedicated hardware, where you can add resources as your traffic grows."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Can I scale later?",
+      "answer": "Yes. Add compute and memory when your site or application needs them."
+    },
+    {
+      "category": "Technical",
+      "question": "Do I get a dedicated IP?",
+      "answer": "Every cloud package includes one dedicated IP address."
+    },
+    {
+      "category": "Technical",
+      "question": "Is my cloud data safe?",
+      "answer": "Cloud storage runs on mirrored RAID 1 drives with automatic failover to healthy hardware."
+    },
+    {
+      "category": "Technical",
+      "question": "What uptime do you offer?",
+      "answer": "Cloud servers are backed by a 99.999% SLA."
+    },
+    {
+      "category": "Technical",
+      "question": "Can I add storage on an existing server?",
+      "answer": "Yes. Storage provisions immediately on your active cloud instance without migrating."
+    },
+    {
+      "category": "General",
+      "question": "How is it different from a dedicated server?",
+      "answer": "A dedicated server is one physical machine. A cloud server is built on dedicated hardware, and its resources can grow as you need them."
+    },
+    {
+      "category": "Technical",
+      "question": "Can I control my firewall?",
+      "answer": "You configure package-level firewall rules directly for your cloud environment."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "Can I request tailored cloud resources?",
+      "answer": "Share the vCPU, RAM and storage allocation you need and we will prepare a quote."
+    },
+    {
+      "category": "Plans & Billing",
+      "question": "What is the refund policy for cloud servers?",
+      "answer": "Cloud packages include a 30-day risk-free trial period; contact sales for full terms."
+    }
+  ],
+  "management": [
+    {
+      "category": "General",
+      "question": "What does managed support include?",
+      "answer": "Setup, reinstallation, core OS updates and patches, network and hardware issue investigation, basic firewall setup and security investigation. Ask us for a written scope."
+    },
+    {
+      "category": "Scope & Access",
+      "question": "Do I still have access to my server?",
+      "answer": "Access arrangements are agreed when we set up your plan. Ask us before you order."
+    },
+    {
+      "category": "Scope & Access",
+      "question": "Can you manage a server hosted elsewhere?",
+      "answer": "Contact us with details and we will tell you if we can."
+    },
+    {
+      "category": "Plans & Pricing",
+      "question": "How quickly will you respond?",
+      "answer": "Response times are part of the plan we agree with you, and we put them in writing."
+    },
+    {
+      "category": "Plans & Pricing",
+      "question": "How do I get a price?",
+      "answer": "Send us your details through the form. We quote based on your servers and what you need."
+    }
+  ],
+  "migration": [
+    {
+      "category": "Process & Downtime",
+      "question": "Will my website go offline during the move?",
+      "answer": "We plan the move to keep your current site running while the new server is built and tested. A short pause may be needed at the final switch, and we plan that with you."
+    },
+    {
+      "category": "Process & Downtime",
+      "question": "How long does it take?",
+      "answer": "It depends on the data size and number of sites. We give an estimate after the assessment."
+    },
+    {
+      "category": "Email & Data",
+      "question": "Will my domain and email addresses change?",
+      "answer": "No. We move your data. Your domain and addresses stay the same."
+    },
+    {
+      "category": "Pricing & Security",
+      "question": "Is my data safe during the move?",
+      "answer": "We use secure methods to transfer data and agree how to share access before we start."
+    },
+    {
+      "category": "Pricing & Security",
+      "question": "Is migration free?",
+      "answer": "Pricing depends on your project. Request a quote with your details."
+    }
+  ]
+}

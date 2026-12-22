@@ -1,0 +1,538 @@
+@model SuperWindowsServer.ViewModels.HomePageViewModel
+@{
+    var cookieCurr = Context.Request.Cookies["sws_currency"];
+    var activeCurrency = string.IsNullOrWhiteSpace(cookieCurr)
+        ? "USD"
+        : (string.Equals(cookieCurr, "USD", StringComparison.OrdinalIgnoreCase) ? "USD" : "INR");
+}
+
+@await Html.PartialAsync("_Hero", Model.Hero)
+
+<section class="section home-solutions-section">
+    <div class="container">
+        <div class="section-header-center">
+            <h2 class="section-title">Windows Server Solutions</h2>
+            <p class="section-intro" style="margin-left:auto; margin-right:auto;">Choose the server model that fits your workload.</p>
+        </div>
+        <div class="home-solutions-grid">
+            <article class="info-card home-solution-card">
+                <div class="icon-box home-solution-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                </div>
+                <h3>Windows Dedicated Server</h3>
+                <p>A whole physical server for one customer, with mirrored disks (RAID 1) and full administrator access.</p>
+                <p class="home-solution-bestfor"><strong>Best for:</strong> Large databases and steady business systems</p>
+                <a class="btn btn-outline-scs home-solution-btn" href="/windows-dedicated-server">Explore Dedicated Servers</a>
+            </article>
+            <article class="info-card home-solution-card">
+                <div class="icon-box home-solution-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                </div>
+                <h3>Cloud Servers</h3>
+                <p>Resources that follow your traffic, on dedicated hardware, with automatic failover.</p>
+                <p class="home-solution-bestfor"><strong>Best for:</strong> Growing websites and applications with changing demand</p>
+                <a class="btn btn-outline-scs home-solution-btn" href="/cloud-servers">View Cloud Servers</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt home-plans-section" id="plans">
+    <div class="container" data-tabs>
+        <div class="section-header-center">
+            <h2 class="section-title">Find the Right Server for Your Requirements</h2>
+        </div>
+
+        <div class="tabs-bar tabs-bar-center" role="tablist" aria-label="Server plans">
+            <button type="button" class="tab-btn" role="tab" id="home-tab-dedicated" aria-selected="true" aria-controls="home-panel-dedicated" tabindex="0">Windows Dedicated Servers</button>
+            <button type="button" class="tab-btn" role="tab" id="home-tab-cloud" aria-selected="false" aria-controls="home-panel-cloud" tabindex="-1">Cloud Servers</button>
+        </div>
+
+        <div class="billing-toggle-wrap home-billing-wrap">
+            <div class="billing-switch home-billing-switch" role="tablist" aria-label="Billing period" data-billing-toggle>
+                <button type="button" class="billing-tab is-active" role="tab" id="billing-monthly" aria-selected="true" data-billing-period="monthly" tabindex="0">Monthly</button>
+                <button type="button" class="billing-tab" role="tab" id="billing-yearly" aria-selected="false" data-billing-period="yearly" tabindex="-1">
+                    <span>Yearly</span>
+                    <span class="billing-save-badge">Save 20%</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="home-panel-dedicated" class="tab-panel" role="tabpanel" aria-labelledby="home-tab-dedicated">
+            <ul class="pricing-highlights-strip" aria-label="Included with every dedicated server">
+                <li class="pricing-highlight-pill"><span>Entire server for one customer</span></li>
+                <li class="pricing-highlight-pill"><span>Mirrored disks (RAID 1)</span></li>
+                <li class="pricing-highlight-pill"><span>99.9% uptime target</span></li>
+            </ul>
+            <div class="plans-grid">
+                @foreach (var plan in Model.DedicatedPlans)
+                {
+                    @await Html.PartialAsync("_PlanCard", plan)
+                }
+            </div>
+        </div>
+
+        <div id="home-panel-cloud" class="tab-panel" role="tabpanel" aria-labelledby="home-tab-cloud" hidden>
+            <ul class="pricing-highlights-strip" aria-label="Included with every cloud server package">
+                <li class="pricing-highlight-pill"><span>Dedicated hardware</span></li>
+                <li class="pricing-highlight-pill"><span>Free dedicated IP with every package</span></li>
+                <li class="pricing-highlight-pill"><span>Automatic failover</span></li>
+            </ul>
+            <div class="plans-grid-3">
+                @foreach (var plan in Model.CloudPlans)
+                {
+                    @await Html.PartialAsync("_PlanCard", plan)
+                }
+            </div>
+            <div style="display:flex; justify-content:center; margin-top:20px;">
+                <a class="btn btn-outline-scs" href="/cloud-servers">View Cloud Servers</a>
+            </div>
+        </div>
+
+        <div class="custom-quote-banner home-custom-card">
+            <div class="custom-quote-copy">
+                <h3>Need different hardware?</h3>
+                <p>The operating system and components can be chosen to suit your needs. Ask us for a custom build.</p>
+            </div>
+            <a class="btn btn-primary-scs home-custom-btn" href="#enquiry">
+                <span>Request a Custom Package</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" data-tabs>
+        <div class="section-header-center">
+            <span class="mgmt-eyebrow-pill">Management level</span>
+            <h2 class="section-title mgmt-main-title">Choose Your Level of Management</h2>
+        </div>
+
+        <div class="tabs-bar tabs-bar-center home-mgmt-tabs" role="tablist" aria-label="Server management and migration">
+            <button type="button" class="tab-btn" role="tab" id="home-mgmt-tab" aria-selected="true" aria-controls="home-mgmt-panel" tabindex="0">Server Management</button>
+            <button type="button" class="tab-btn" role="tab" id="home-mig-tab" aria-selected="false" aria-controls="home-mig-panel" tabindex="-1">Server Migration</button>
+        </div>
+
+        <div id="home-mgmt-panel" class="tab-panel" role="tabpanel" aria-labelledby="home-mgmt-tab">
+            <div class="split-grid-2 mgmt-cards-grid">
+                <article class="info-card mgmt-level-card mgmt-level-card-lg home-mgmt-card">
+                    <span class="mgmt-badge mgmt-badge-pill">
+                        <span class="home-mgmt-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                        </span>
+                        <span>Self-managed</span>
+                    </span>
+                    <h3>You hold the keys.</h3>
+                    <p>You install and run your own server. Full administrator control and your own schedule for updates.</p>
+                    <ul class="mgmt-checklist">
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Full administrator access</span></li>
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your own software installation</span></li>
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your own updates and schedule</span></li>
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Support when you ask for it</span></li>
+                    </ul>
+                    <a class="btn btn-outline-scs btn-block" href="#enquiry">Contact Support</a>
+                </article>
+
+                <article class="info-card mgmt-level-card mgmt-level-card-lg home-mgmt-card">
+                    <span class="mgmt-badge mgmt-badge-pill">
+                        <span class="home-mgmt-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <span>Fully managed</span>
+                    </span>
+                    <h3>Our team runs your server.</h3>
+                    <p>Our team runs your server for you: setup, updates, security checks and troubleshooting.</p>
+                    <ul class="mgmt-checklist">
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup and reinstallation</span></li>
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>OS updates and patches</span></li>
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Security checks and investigation of suspected hacking attempts</span></li>
+                        <li><svg class="checklist-icon home-mgmt-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Network and hardware issue investigation</span></li>
+                    </ul>
+                    <a class="btn btn-primary-scs btn-block" href="/server-management">Explore Server Management</a>
+                </article>
+            </div>
+        </div>
+
+        <div id="home-mig-panel" class="tab-panel" role="tabpanel" aria-labelledby="home-mig-tab" hidden>
+            <div class="migration-split-grid">
+                <div class="migration-left">
+                    <span class="section-tag">SUPPORT SERVER MIGRATION</span>
+                    <h2 class="section-title">Support server migration</h2>
+                    <p class="migration-intro">Move to your new Windows server without the guesswork. We plan the move, copy your data, test everything and help you switch over, so your business keeps running.</p>
+
+                    <div class="migration-contact-grid">
+                        <div class="info-card migration-contact-card">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <h3>Direct phone support</h3>
+                            <a href="tel:+917401666633">+91 7401 6666 33</a>
+                        </div>
+                        <div class="info-card migration-contact-card">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <h3>Email</h3>
+                            <a href="#enquiry">Send an enquiry</a>
+                        </div>
+                    </div>
+
+                    <div class="home-mig-callout">
+                        <h3>Need a complete website or server transfer?</h3>
+                        <p>We reduce the risk by planning first, copying data safely, testing on the new server before you switch, and keeping your old server in place until you are happy.</p>
+                        <a class="btn btn-primary-scs" href="#enquiry">
+                            <span>Request a Migration</span>
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-card home-mig-steps-card">
+                    <h3>How our migration process works</h3>
+                    <div class="home-mig-steps-list">
+                        <div class="home-mig-step-item">
+                            <span class="stepper-num">1</span>
+                            <div>
+                                <h4>Assessment and planning</h4>
+                                <p>We review your current server, websites, databases and email accounts. Together we agree the scope, the timing of the switch and any risks that could affect your site.</p>
+                            </div>
+                        </div>
+                        <div class="home-mig-step-item">
+                            <span class="stepper-num">2</span>
+                            <div>
+                                <h4>Preparation and testing</h4>
+                                <p>We build the new server and copy your data to it, without changing the live site. We test pages, forms, databases and email on the new server before anyone uses it.</p>
+                            </div>
+                        </div>
+                        <div class="home-mig-step-item">
+                            <span class="stepper-num">3</span>
+                            <div>
+                                <h4>Switch</h4>
+                                <p>At the time we agreed, we help you point your domain to the new server. You approve the switch before it takes place.</p>
+                            </div>
+                        </div>
+                        <div class="home-mig-step-item">
+                            <span class="stepper-num">4</span>
+                            <div>
+                                <h4>Verification and support</h4>
+                                <p>We check that your websites, databases and email are working after the switch. If something needs attention, we respond and resolve it with you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section home-infra-section">
+    <div class="container" data-tabs>
+        <div class="tabs-bar tabs-bar-center home-infra-tabs" role="tablist" aria-label="Infrastructure details">
+            <button type="button" class="tab-btn" role="tab" id="home-infra-tab-1" aria-selected="true" aria-controls="home-infra-panel-1" tabindex="0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                <span>Key advantages</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="home-infra-tab-2" aria-selected="false" aria-controls="home-infra-panel-2" tabindex="-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Tailored environments</span>
+            </button>
+        </div>
+
+        <div id="home-infra-panel-1" class="tab-panel" role="tabpanel" aria-labelledby="home-infra-tab-1">
+            <div class="section-header-center">
+                <span class="home-blue-eyebrow">KEY ADVANTAGES</span>
+                <h2 class="section-title">Infrastructure built for steady workloads</h2>
+                <p class="section-intro" style="margin-left:auto; margin-right:auto;">Built for stability, security and performance, so your applications run without interruption.</p>
+            </div>
+            <div class="cards-grid cards-grid-3">
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+                    </div>
+                    <h3>Dedicated performance</h3>
+                    <p>Dedicated hardware for each server, so your workload is not shared with other customers.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3>Security and reliability</h3>
+                    <p>Firewall control over your server, mirrored disks (RAID 1) and automatic failover on cloud plans.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+                    </div>
+                    <h3>Flexible configurations</h3>
+                    <p>Choose the processor, memory, storage and components that suit your workload.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    </div>
+                    <h3>Easy scalability</h3>
+                    <p>Add resources as your traffic grows, or move to a higher plan when you need it.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                    </div>
+                    <h3>Full administrator access</h3>
+                    <p>Install and configure your own software, with full control of your server.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+                    </div>
+                    <h3>Technical assistance</h3>
+                    <p>Our team is available by phone and email to help with setup and questions.</p>
+                </article>
+            </div>
+        </div>
+
+        <div id="home-infra-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="home-infra-tab-2" hidden>
+            <div class="section-header-center">
+                <span class="home-blue-eyebrow">TAILORED ENVIRONMENTS</span>
+                <h2 class="section-title">Environments shaped around your workload</h2>
+                <p class="section-intro" style="margin-left:auto; margin-right:auto;">Dedicated and cloud options, each set up to match how your applications are used.</p>
+            </div>
+            <div class="cards-grid cards-grid-3">
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                    </div>
+                    <h3>Business websites</h3>
+                    <p>Company websites and portals that run on Microsoft technology.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </div>
+                    <h3>Growing applications</h3>
+                    <p>Applications whose traffic and resource needs change over time.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                    </div>
+                    <h3>Database-driven systems</h3>
+                    <p>Systems that rely on Microsoft database software, with room for larger databases.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Agencies and resellers</h3>
+                    <p>Teams managing several client sites, each with its own resources and account.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3>ASP.NET development</h3>
+                    <p>Developers building and testing ASP.NET applications before they go live.</p>
+                </article>
+                <article class="info-card home-infra-card">
+                    <div class="home-infra-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                    </div>
+                    <h3>Dedicated or cloud</h3>
+                    <p>Choose a dedicated server for full hardware, or a cloud server for resources that follow demand.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Architectural comparison</span>
+            <h2 class="section-title">Windows Dedicated Server or Cloud Servers?</h2>
+            <p class="section-intro" style="margin-left:auto; margin-right:auto;">A side-by-side view of the two server models, to help you choose the right foundation for your workload.</p>
+        </div>
+        <div class="comparison-table-wrap">
+            <table class="comparison-table home-compare-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Criteria</th>
+                        <th scope="col" class="home-compare-col-head">Windows Dedicated Server</th>
+                        <th scope="col" class="home-compare-col-head">Cloud Servers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg><span>What you rent</span></span></td>
+                        <td>A complete physical server, dedicated to your business</td>
+                        <td>A cloud server package with resources allocated to your plan</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg><span>Hardware</span></span></td>
+                        <td>Dedicated physical hardware, used only by you</td>
+                        <td>Dedicated hardware underneath every cloud server</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Storage</span></span></td>
+                        <td>1000 GB HDD with RAID 1 mirroring</td>
+                        <td>Package storage, allocated to your plan</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg><span>Dedicated IP</span></span></td>
+                        <td>Two included with every plan</td>
+                        <td>One included with every package</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><span>Failover</span></span></td>
+                        <td>RAID 1 protects your data if one disk fails</td>
+                        <td>Automatic failover to healthy hardware</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg><span>Scalability</span></span></td>
+                        <td>Upgrade components or move to a higher plan</td>
+                        <td>Add resources as your traffic grows</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Administrator access</span></span></td>
+                        <td>Full administrator access</td>
+                        <td>Full administrator access</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Firewall control</span></span></td>
+                        <td>Full control of your server's firewall</td>
+                        <td>Firewall rules set for your package</td>
+                    </tr>
+                    <tr>
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Best for</span></span></td>
+                        <td>Large databases and steady business systems</td>
+                        <td>Growing websites and applications with changing demand</td>
+                    </tr>
+                    <tr class="home-compare-action-row">
+                        <td><span class="home-compare-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg><span>Action</span></span></td>
+                        <td><a class="btn btn-outline-scs" href="/windows-dedicated-server">View Dedicated Plans</a></td>
+                        <td><a class="btn btn-outline-scs" href="/cloud-servers">View Cloud Plans</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="home-blue-eyebrow">Windows environment</span>
+            <h2 class="section-title">Built for Windows applications</h2>
+            <p class="section-intro" style="margin-left:auto; margin-right:auto;">Every server we offer runs Windows Server, with the tools ASP.NET applications and Microsoft software need.</p>
+        </div>
+        <div class="cards-grid cards-grid-3">
+            <article class="info-card home-winapp-card">
+                <div class="home-winapp-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                </div>
+                <h3>Windows Server</h3>
+                <p>The operating system on every server we offer, with full administrator access.</p>
+            </article>
+            <article class="info-card home-winapp-card">
+                <div class="home-winapp-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <h3>ASP.NET applications</h3>
+                <p>Web applications built on the .NET platform, deployed on a private Windows environment.</p>
+            </article>
+            <article class="info-card home-winapp-card">
+                <div class="home-winapp-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                </div>
+                <h3>Microsoft database software</h3>
+                <p>Databases that run on Windows Server, with mirrored disks (RAID 1) on dedicated plans.</p>
+            </article>
+            <article class="info-card home-winapp-card">
+                <div class="home-winapp-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <h3>Microsoft business software</h3>
+                <p>Business applications that need a stable Windows environment and steady performance.</p>
+            </article>
+            <article class="info-card home-winapp-card">
+                <div class="home-winapp-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3>Security and control</h3>
+                <p>Firewall control over your server, with investigation of suspected hacking attempts on managed plans.</p>
+            </article>
+            <article class="info-card home-winapp-card">
+                <div class="home-winapp-circle" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                </div>
+                <h3>Scalable resources</h3>
+                <p>Add resources as your workload grows, on cloud plans or by moving to a higher plan.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@await Html.PartialAsync("_FaqAccordion", Model.Faqs)
+@await Html.PartialAsync("_CtaBanner", Model.FinalCta)
+
+<section class="section" id="enquiry">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">@Model.EnquirySection.Tag</span>
+            <h2 class="section-title">@Model.EnquirySection.Heading</h2>
+            <p class="section-intro" style="margin-left:auto; margin-right:auto;">Tell us what you need and our team will set up your Windows server and answer your questions. Fields marked * are required.</p>
+        </div>
+        <div class="form-card" style="margin: 0 auto;">
+            @await Html.PartialAsync("_EnquiryFormStatus")
+
+            <form method="post" action="@Model.EnquirySection.Action" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="hp-field" aria-hidden="true">
+                    <label asp-for="Enquiry.Honeypot">Leave this blank</label>
+                    <input asp-for="Enquiry.Honeypot" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.FullName">Full name <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.FullName" required />
+                        <span asp-validation-for="Enquiry.FullName"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Email">Email <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Email" type="email" required />
+                        <span asp-validation-for="Enquiry.Email"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Phone">Phone number <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Phone" type="tel" required />
+                        <span asp-validation-for="Enquiry.Phone"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Company">Company name</label>
+                        <input class="form-control" asp-for="Enquiry.Company" />
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="form-label" asp-for="Enquiry.Message">Message</label>
+                        <textarea class="form-control" asp-for="Enquiry.Message"></textarea>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="check-label">
+                            <input type="checkbox" asp-for="Enquiry.Consent" />
+                            <span>I agree to be contacted about my server enquiry.</span>
+                        </label>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <button type="submit" class="btn btn-primary-scs">@Model.EnquirySection.SubmitButtonText</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

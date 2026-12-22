@@ -1,0 +1,77 @@
+@model SuperWindowsServer.ViewModels.VpsPageViewModel
+<section class="section" id="enquiry">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">@Model.EnquirySection.Tag</span>
+            <h2 class="section-title">@Model.EnquirySection.Heading</h2>
+        </div>
+        <div class="form-card" style="margin: 0 auto;">
+            @await Html.PartialAsync("_EnquiryFormStatus")
+
+            <form method="post" action="@Model.EnquirySection.Action" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="hp-field" aria-hidden="true">
+                    <label asp-for="Enquiry.Honeypot">Leave this blank</label>
+                    <input asp-for="Enquiry.Honeypot" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.FullName">Full name <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.FullName" required />
+                        <span asp-validation-for="Enquiry.FullName"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Email">Email <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Email" type="email" required />
+                        <span asp-validation-for="Enquiry.Email"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Phone">Phone <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Phone" type="tel" required />
+                        <span asp-validation-for="Enquiry.Phone"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Company">Company</label>
+                        <input class="form-control" asp-for="Enquiry.Company" />
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.PlanOfInterest">Plan of interest</label>
+                        <select class="form-control" asp-for="Enquiry.PlanOfInterest">
+                            <option value="">Select a plan</option>
+                            @foreach (var opt in Model.EnquirySection.PlanOptions)
+                            {
+                                <option value="@opt">@opt</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.WorkloadType">What will you run on the server?</label>
+                        <input class="form-control" asp-for="Enquiry.WorkloadType" />
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="form-label" asp-for="Enquiry.Notes">Message</label>
+                        <textarea class="form-control" asp-for="Enquiry.Notes"></textarea>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="check-label">
+                            <input type="checkbox" asp-for="Enquiry.Consent" />
+                            <span>I agree to be contacted about my VPS enquiry.</span>
+                        </label>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <button type="submit" class="btn btn-primary-scs">@Model.EnquirySection.SubmitButtonText</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

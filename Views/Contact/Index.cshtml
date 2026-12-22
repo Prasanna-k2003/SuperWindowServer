@@ -1,0 +1,157 @@
+@model SuperWindowsServer.ViewModels.ContactPageViewModel
+
+<!-- STRIP 1: Support (full-width) -->
+<section id="support-section" class="contact-support-section">
+    <div class="container">
+        <div class="contact-support-grid">
+            <div class="contact-support-copy">
+                <span class="contact-support-eyebrow">Support</span>
+                <h1 class="contact-support-heading">Expert Support, Whenever You Need It</h1>
+                <p class="contact-support-text">Get reliable assistance for your server-related questions and technical issues. Submit a support ticket and our technical team will review your request and help you resolve it.</p>
+                <p class="contact-support-text">Available 24/7 for support requests. Whether you need help with server configuration, troubleshooting, performance or technical guidance, we are here to help.</p>
+                <p class="contact-support-note">Please do not send server passwords.</p>
+                <ul class="contact-support-list">
+                    <li class="contact-support-list-item">
+                        <span class="contact-support-list-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </span>
+                        <span>24/7 Ticket Submission</span>
+                    </li>
+                    <li class="contact-support-list-item">
+                        <span class="contact-support-list-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                        </span>
+                        <span>Server &amp; Technical Assistance</span>
+                    </li>
+                    <li class="contact-support-list-item">
+                        <span class="contact-support-list-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <span>Secure Support Communication</span>
+                    </li>
+                </ul>
+                <div class="contact-support-actions">
+                    <a href="https://support.celexsa.com/" target="_blank" rel="noopener" class="btn btn-primary-scs contact-support-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                        <span>24/7 Support</span>
+                        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-support-media">
+                <img src="~/img/contact-support.jpg" alt="Smiling customer support agent at a desk wearing a headset" width="1200" height="750" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STRIP 2: Contact form -->
+<section id="contact-enquiry" class="section contact-page-section">
+    <div class="container">
+        <div class="contact-card">
+            <div class="section-header-center contact-card-head">
+                <span class="contact-eyebrow">Contact us</span>
+                <h2 class="contact-heading">Get in touch with our team</h2>
+                <p class="contact-sub">Tell us what you need, including your workload and whether you need a dedicated server, a cloud server or management support. Our team will reply with the right setup for you.</p>
+            </div>
+
+            @await Html.PartialAsync("_EnquiryFormStatus")
+
+            <form method="post" action="/contact" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="hp-field" aria-hidden="true">
+                    <label asp-for="Enquiry.Honeypot">Leave this blank</label>
+                    <input asp-for="Enquiry.Honeypot" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.FullName">Full name <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.FullName" placeholder="Your full name" required />
+                        <span asp-validation-for="Enquiry.FullName"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Email">Email <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Email" type="email" placeholder="name@company.com" required />
+                        <span asp-validation-for="Enquiry.Email"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Phone">Phone number <span class="req-mark">*</span></label>
+                        <input class="form-control" asp-for="Enquiry.Phone" type="tel" placeholder="+91 98765 43210" required />
+                        <span asp-validation-for="Enquiry.Phone"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" asp-for="Enquiry.Company">Company name</label>
+                        <input class="form-control" asp-for="Enquiry.Company" placeholder="Company or organisation" />
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="form-label" asp-for="Enquiry.Plan">Plan</label>
+                        <select class="form-control" asp-for="Enquiry.Plan">
+                            <option value="">Select a plan</option>
+                            <option value="Small Biz">Small Biz</option>
+                            <option value="SME">SME</option>
+                            <option value="Corporate">Corporate</option>
+                            <option value="Custom">Custom</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="form-label" asp-for="Enquiry.Message">Message</label>
+                        <textarea class="form-control" asp-for="Enquiry.Message" rows="5" placeholder="Tell us about your project or technical requirements"></textarea>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <label class="check-label">
+                            <input type="checkbox" asp-for="Enquiry.Consent" />
+                            <span>I would like to be contacted about my enquiry, and to receive offers and promotions from SuperWindowsServers by email and WhatsApp.</span>
+                        </label>
+                    </div>
+
+                    <div class="form-field form-field-full contact-submit-wrap">
+                        <button type="submit" class="btn btn-primary-scs contact-submit-btn">
+                            <span>Submit request</span>
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- STRIP 3: Address banner -->
+<section class="contact-address-section">
+    <div class="container">
+        <div class="contact-address-banner">
+            <h2 class="contact-address-heading">Visit us</h2>
+            <div class="contact-address-rule" aria-hidden="true"></div>
+            <div class="contact-address-grid">
+                <div class="contact-address-block">
+                    <svg class="contact-address-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                    <div class="contact-address-copy">
+                        <span class="contact-address-label">Managed by</span>
+                        <a href="https://www.celexsa.com/" target="_blank" rel="noopener" class="contact-address-value contact-address-link">CELEXSA Technologies</a>
+                    </div>
+                </div>
+                <div class="contact-address-block">
+                    <svg class="contact-address-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div class="contact-address-copy">
+                        <span class="contact-address-label">Address</span>
+                        <span class="contact-address-value contact-address-value-addr">2/609, Rajiv Gandhi Salai, Seevaram, Thoraipakkam, Tamil Nadu 600097</span>
+                    </div>
+                </div>
+                <div class="contact-address-block">
+                    <svg class="contact-address-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <div class="contact-address-copy">
+                        <span class="contact-address-label">Call us</span>
+                        <a href="tel:+917401666633" class="contact-address-value contact-address-link">+91 7401 6666 33</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

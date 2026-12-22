@@ -1,0 +1,44 @@
+{
+  "home": {
+    "title": "Powerful Windows Servers. Built for Your Business. - SuperWindowsServer",
+    "description": "Dedicated Windows Servers, with support for cloud resources, management and migration. Available to customers worldwide.",
+    "canonicalPath": "/",
+    "keywords": "Windows Server, Windows Dedicated Server, Cloud Servers, Server Management, Server Migration",
+    "ogImage": "/img/og-default.svg"
+  },
+  "vps": {
+    "title": "Powerful Windows Servers. Built for Your Business. - SuperWindowsServer",
+    "description": "Run ASP.NET sites, databases and business applications on a private Windows Server, with your own share of CPU, memory and storage. Free dedicated IP and a 30-day money-back guarantee.",
+    "canonicalPath": "/windows-vps",
+    "keywords": "Windows Server, private Windows Server, ASP.NET Windows Server, Windows virtual private server",
+    "ogImage": "/img/og-default.svg"
+  },
+  "dedicated": {
+    "title": "Powerful Windows Dedicated Servers. Built for Your Business. - SuperWindowsServer",
+    "description": "Rent a whole physical Windows Server with mirrored RAID 1 storage, free IP addresses and a 30-day money-back guarantee.",
+    "canonicalPath": "/windows-dedicated-server",
+    "keywords": "Windows Server, Windows Dedicated Server, physical Windows Server, RAID 1 Windows Dedicated Server",
+    "ogImage": "/img/og-default.svg"
+  },
+  "cloud": {
+    "title": "Powerful Windows Cloud Servers. Built for Growing Businesses. - SuperWindowsServer",
+    "description": "Add resources to your Windows Server as your traffic grows, on dedicated hardware with automatic failover.",
+    "canonicalPath": "/cloud-servers",
+    "keywords": "Windows Server, Cloud Servers, scalable Windows Cloud Servers, dedicated hardware Windows Cloud Servers",
+    "ogImage": "/img/og-default.svg"
+  },
+  "management": {
+    "title": "Powerful Windows Server Management. Built for Peace of Mind. - SuperWindowsServer",
+    "description": "Let our engineers set up, secure and maintain your Windows Server, so you can focus on running your business.",
+    "canonicalPath": "/server-management",
+    "keywords": "Windows Server, Windows Server Management, managed Windows Server, Windows Server administration, Windows patch management",
+    "ogImage": "/img/og-default.svg"
+  },
+  "migration": {
+    "title": "Powerful Windows Server Migration. Built for a Safe Move. - SuperWindowsServer",
+    "description": "Move your websites, databases and applications to a new Windows Server with a planned, tested migration.",
+    "canonicalPath": "/server-migration",
+    "keywords": "Windows Server, Windows Server Migration, website migration, server migration service, migrate to Windows Server, application migration",
+    "ogImage": "/img/og-default.svg"
+  }
+}

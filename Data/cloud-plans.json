@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cloud-starter",
+    "product": "cloud",
+    "name": "Starter cloud",
+    "specs": {
+      "vCPU": "2",
+      "RAM": "2 GB"
+    },
+    "price": 557,
+    "originalPrice": null,
+    "priceUsd": 5.99,
+    "yearlyPrice": 5342,
+    "yearlyPriceUsd": 57.50,
+    "yearlyMonthlyEq": 445,
+    "yearlyMonthlyEqUsd": 4.79,
+    "priceLabel": "INR 557",
+    "pricePeriod": "per month",
+    "priceStatus": "listed",
+    "buttonText": "Order Now"
+  },
+  {
+    "id": "cloud-growth",
+    "product": "cloud",
+    "name": "Growth cloud",
+    "specs": {
+      "vCPU": "4",
+      "RAM": "4 GB"
+    },
+    "price": 702,
+    "originalPrice": null,
+    "priceUsd": 7.55,
+    "yearlyPrice": 6735,
+    "yearlyPriceUsd": 72.48,
+    "yearlyMonthlyEq": 561,
+    "yearlyMonthlyEqUsd": 6.04,
+    "priceLabel": "INR 702",
+    "pricePeriod": "per month",
+    "priceStatus": "listed",
+    "buttonText": "Order Now"
+  },
+  {
+    "id": "cloud-scale",
+    "product": "cloud",
+    "name": "Scale cloud",
+    "specs": {
+      "vCPU": "6",
+      "RAM": "6 GB"
+    },
+    "price": 835,
+    "originalPrice": null,
+    "priceUsd": 8.99,
+    "yearlyPrice": 8019,
+    "yearlyPriceUsd": 86.30,
+    "yearlyMonthlyEq": 668,
+    "yearlyMonthlyEqUsd": 7.19,
+    "priceLabel": "INR 835",
+    "pricePeriod": "per month",
+    "priceStatus": "listed",
+    "buttonText": "Order Now"
+  }
+]

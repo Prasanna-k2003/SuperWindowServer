@@ -1,0 +1,69 @@
+@model List<SuperWindowsServer.Models.Content.FaqItem>
+@{
+    var categories = Model
+        .Select(f => string.IsNullOrWhiteSpace(f.Category) ? "General" : f.Category)
+        .Distinct()
+        .ToList();
+}
+<section class="section section-alt" id="faqs">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Got Questions?</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div style="max-width: 560px; margin: 0 auto 18px auto;">
+            <label for="faq-search" class="skip-link">Search FAQs</label>
+            <input id="faq-search" type="search" class="form-control faq-search-input" placeholder="@(ViewData["FaqSearchPlaceholder"] as string ?? "Search FAQs...")" data-faq-search />
+        </div>
+
+        @if (categories.Count > 1)
+        {
+            <div class="faq-pills-bar" role="tablist" aria-label="FAQ categories" data-faq-tabs>
+                <button type="button" class="faq-cat-pill" role="tab" aria-selected="true" data-faq-cat="all" tabindex="0">All FAQs</button>
+                @foreach (var cat in categories)
+                {
+                    <button type="button" class="faq-cat-pill" role="tab" aria-selected="false" data-faq-cat="@cat" tabindex="-1">@cat</button>
+                }
+            </div>
+        }
+
+        <div class="faq-list" style="margin: 0 auto;">
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var faq = Model[i];
+                var cat = string.IsNullOrWhiteSpace(faq.Category) ? "General" : faq.Category;
+                var btnId = $"faq-btn-{i}";
+                var panelId = $"faq-panel-{i}";
+                <div class="faq-item" data-faq-item data-faq-category="@cat">
+                    <h3 style="margin:0;">
+                        <button type="button"
+                                id="@btnId"
+                                class="faq-trigger"
+                                aria-expanded="false"
+                                aria-controls="@panelId"
+                                data-faq-trigger>
+                            <span>@faq.Question</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </h3>
+                    <div id="@panelId" class="faq-answer" role="region" aria-labelledby="@btnId" hidden>
+                        <p>
+                            @if (!string.IsNullOrWhiteSpace(faq.LinkText) && !string.IsNullOrWhiteSpace(faq.LinkUrl) && faq.Answer.Contains(faq.LinkText))
+                            {
+                                var parts = faq.Answer.Split(faq.LinkText, 2);
+                                @parts[0]<a href="@faq.LinkUrl">@faq.LinkText</a>@parts[1]
+                            }
+                            else
+                            {
+                                @faq.Answer
+                            }
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

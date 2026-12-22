@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#142D4E"/>
+  <rect x="80" y="180" width="76" height="76" rx="14" fill="#2F6FED"/>
+  <text x="80" y="340" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="60" font-weight="bold">SuperWindows Server</text>
+  <text x="80" y="405" fill="#DCE4EF" font-family="Arial, sans-serif" font-size="28">Windows servers, managed by the people who run the platform.</text>
+</svg>

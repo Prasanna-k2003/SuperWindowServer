@@ -1,0 +1,31 @@
+{
+  "brandName": "SuperWindowsServer",
+  "operator": "CELEXSA",
+  "baseUrl": "https://superwindowsserver.com",
+  "phone": "+91 7401 6666 33",
+  "phoneHref": "tel:+917401666633",
+  "footerTagline": "Windows servers, managed by the people who run the platform.",
+  "footerCopyright": "© 2026 CELEXSA. All Rights Reserved. | Powered by CELEXSA",
+  "routingTags": {
+    "vps": "vps-enquiry",
+    "dedicated": "dedicated-enquiry",
+    "cloud": "cloud-enquiry",
+    "management": "management-enquiry",
+    "migration": "migration-enquiry",
+    "contact": "general-contact"
+  },
+  "navItems": [
+    { "label": "Windows VPS", "url": "/", "key": "vps" },
+    { "label": "Windows Dedicated Server", "url": "/windows-dedicated-server", "key": "dedicated" },
+    { "label": "Cloud Servers", "url": "/cloud-servers", "key": "cloud" },
+    {
+      "label": "Services",
+      "key": "services",
+      "children": [
+        { "label": "Server Management", "url": "/server-management", "key": "management" },
+        { "label": "Server Migration", "url": "/server-migration", "key": "migration" }
+      ]
+    },
+    { "label": "Contact Us", "url": "/contact", "key": "contact" }
+  ]
+}

@@ -1,0 +1,129 @@
+@model SuperWindowsServer.Models.Content.ComparisonTable
+@{
+    var highlightedColIndex = Model.Columns.FindIndex(c =>
+        c.Equals("Fully managed server", StringComparison.OrdinalIgnoreCase) ||
+        c.Equals("Business", StringComparison.OrdinalIgnoreCase));
+}
+<section class="section">
+    <div class="container">
+        <div class="section-header-center">
+            @if (!string.IsNullOrWhiteSpace(Model.Eyebrow))
+            {
+                <span class="section-tag">@Model.Eyebrow</span>
+            }
+            <h2 class="section-title">@Model.Heading</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+            {
+                <p class="section-intro" style="margin-left:auto; margin-right:auto;">@Model.Subtitle</p>
+            }
+        </div>
+
+        <p class="table-swipe-hint">Swipe to see more</p>
+        <div class="table-wrap table-wrap-comparison" tabindex="0" aria-label="@Model.Heading">
+            <table class="data-table platform-table platform-table-comparison">
+                <thead>
+                    <tr>
+                        @for (var c = 0; c < Model.Columns.Count; c++)
+                        {
+                            var col = Model.Columns[c];
+                            <th scope="col" class="@(c == highlightedColIndex ? "is-highlighted-col" : "")">@col</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var r = 0; r < Model.Rows.Count; r++)
+                    {
+                        var row = Model.Rows[r];
+                        var isFailover = string.Equals(row.Label, "Failover", StringComparison.OrdinalIgnoreCase);
+                        <tr>
+                            <td>
+                                <span class="table-row-label">
+                                    <span class="table-row-icon" aria-hidden="true">
+                                        @switch (r % 10)
+                                        {
+                                            case 0:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                                                break;
+                                            case 1:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+                                                break;
+                                            case 2:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+                                                break;
+                                            case 3:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                                break;
+                                            case 4:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+                                                break;
+                                            case 5:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                                break;
+                                            case 6:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                                                break;
+                                            case 7:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                                break;
+                                            case 8:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                                break;
+                                            default:
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                                break;
+                                        }
+                                    </span>
+                                    <span>@row.Label</span>
+                                </span>
+                            </td>
+                            @for (var v = 0; v < row.Values.Count; v++)
+                            {
+                                var cell = row.Values[v];
+                                var colClass = (v + 1) == highlightedColIndex ? "is-highlighted-col" : "";
+                                <td class="@colClass">
+                                    @if (isFailover && cell.Text.Contains("Automatic", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <span class="table-inline-check">
+                                            <svg class="checklist-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                            <span>@cell.Text</span>
+                                        </span>
+                                    }
+                                    else if (!string.IsNullOrWhiteSpace(cell.Url))
+                                    {
+                                        <a href="@cell.Url">@cell.Text</a>
+                                    }
+                                    else
+                                    {
+                                        @cell.Text
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+
+                    @if (Model.ActionRow.Count > 0)
+                    {
+                        <tr>
+                            <td>
+                                <span class="table-row-label">
+                                    <span class="table-row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+                                    <span>Action</span>
+                                </span>
+                            </td>
+                            @for (var c = 0; c < Model.ActionRow.Count; c++)
+                            {
+                                var act = Model.ActionRow[c];
+                                var btnClass = c == 0 ? "btn btn-primary-scs btn-sm" : "btn btn-outline-scs btn-sm";
+                                <td><a class="@btnClass" href="@(act.Url ?? "#plans")">@act.Text</a></td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.Note))
+        {
+            <p class="platform-table-note">@Model.Note</p>
+        }
+    </div>
+</section>

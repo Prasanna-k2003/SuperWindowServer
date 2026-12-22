@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64">
+  <circle cx="34" cy="32" r="18" fill="none" stroke="#10243A" stroke-width="3.5"/>
+  <line x1="34" y1="8" x2="34" y2="56" stroke="#10243A" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="64" y="29" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#10243A" letter-spacing="1.2">NVT</text>
+  <text x="64" y="48" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#10243A" letter-spacing="0.8">PHYBRIDGE</text>
+</svg>

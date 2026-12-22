@@ -1,0 +1,122 @@
+@model SuperWindowsServer.Models.Content.ManagementTabsModel
+<section class="section">
+    <div class="container" data-tabs>
+        <div class="tabs-bar tabs-bar-center" role="tablist" aria-label="Server management and migration">
+            <button type="button" class="tab-btn tab-btn-icon" role="tab" id="mgmt-tab-btn" aria-selected="true" aria-controls="mgmt-panel" tabindex="0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>@Model.ManagementTabLabel</span>
+            </button>
+            <button type="button" class="tab-btn tab-btn-icon" role="tab" id="mig-tab-btn" aria-selected="false" aria-controls="mig-panel" tabindex="-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                <span>@Model.MigrationTabLabel</span>
+            </button>
+        </div>
+
+        <div id="mgmt-panel" class="tab-panel" role="tabpanel" aria-labelledby="mgmt-tab-btn">
+            <div class="section-header-center">
+                <span class="mgmt-eyebrow-pill">@Model.Eyebrow</span>
+                <h2 class="section-title mgmt-main-title">@Model.Heading</h2>
+                <p class="mgmt-subtitle">@Model.Subtitle</p>
+            </div>
+
+            <div class="split-grid-2 mgmt-cards-grid">
+                <article class="info-card mgmt-level-card mgmt-level-card-lg">
+                    <span class="mgmt-badge mgmt-badge-pill">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                        <span>@Model.SelfManaged.Tag</span>
+                    </span>
+                    <h3>@Model.SelfManaged.Title</h3>
+                    <p>@Model.SelfManaged.Description</p>
+                    <ul class="mgmt-checklist">
+                        @foreach (var item in Model.SelfManaged.Items)
+                        {
+                            <li>
+                                <svg class="checklist-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>@item</span>
+                            </li>
+                        }
+                    </ul>
+                    <a class="btn btn-primary-scs btn-block" href="@Model.SelfManaged.ButtonHref">
+                        <span>@Model.SelfManaged.ButtonText</span>
+                        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                </article>
+
+                <article class="info-card mgmt-level-card mgmt-level-card-lg">
+                    <span class="mgmt-badge mgmt-badge-pill">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                        <span>@Model.FullyManaged.Tag</span>
+                    </span>
+                    <h3>@Model.FullyManaged.Title</h3>
+                    <p>@Model.FullyManaged.Description</p>
+                    <ul class="mgmt-checklist">
+                        @foreach (var item in Model.FullyManaged.Items)
+                        {
+                            <li>
+                                <svg class="checklist-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                <span>@item</span>
+                            </li>
+                        }
+                    </ul>
+                    <a class="btn btn-primary-scs btn-block" href="@Model.FullyManaged.ButtonHref">
+                        <span>@Model.FullyManaged.ButtonText</span>
+                        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                </article>
+            </div>
+        </div>
+
+        <div id="mig-panel" class="tab-panel" role="tabpanel" aria-labelledby="mig-tab-btn" hidden>
+            <div class="migration-split-grid">
+                <div class="migration-left">
+                    <span class="section-tag">@Model.Migration.Tag</span>
+                    <h2 class="section-title">@Model.Migration.Heading</h2>
+                    <p class="migration-intro">@Model.Migration.Intro</p>
+
+                    <div class="migration-contact-grid">
+                        <div class="info-card migration-contact-card">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <h3>@Model.Migration.PhoneHeading</h3>
+                            <a href="@Model.Migration.PhoneHref">@Model.Migration.Phone</a>
+                        </div>
+                        <div class="info-card migration-contact-card">
+                            <div class="icon-box" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <h3>@Model.Migration.EmailHeading</h3>
+                            <a href="@Model.Migration.EmailHref">@Model.Migration.EmailLocation</a>
+                        </div>
+                    </div>
+
+                    <div class="migration-callout">
+                        <h3>@Model.Migration.CalloutTitle</h3>
+                        <p>@Model.Migration.CalloutText</p>
+                        <a class="btn btn-primary-scs" href="@Model.Migration.CalloutButtonHref">
+                            <span>@Model.Migration.CalloutButtonText</span>
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-card migration-process-card">
+                    <h3>@Model.Migration.StepsHeading</h3>
+                    <ol class="migration-steps-list">
+                        @for (var i = 0; i < Model.Migration.Steps.Count; i++)
+                        {
+                            var step = Model.Migration.Steps[i];
+                            <li class="migration-step-row">
+                                <span class="migration-step-num">@(i + 1)</span>
+                                <div>
+                                    <strong>@step.Title</strong>
+                                    <p>@step.Description</p>
+                                </div>
+                            </li>
+                        }
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

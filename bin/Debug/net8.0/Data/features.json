@@ -1,0 +1,396 @@
+{
+  "vps": {
+    "securityTabLabel": "Security & Reliability",
+    "securityHeading": "Security & Reliability",
+    "securityItems": [
+      {
+        "title": "Firewall control",
+        "description": "You set the rules for your own server."
+      },
+      {
+        "title": "Automatic failover",
+        "description": "Your server moves to healthy hardware if the host has a problem."
+      },
+      {
+        "title": "Dedicated IP address",
+        "description": "One with every plan, for your sites and services."
+      },
+      {
+        "title": "Security investigation",
+        "description": "Our team investigates suspected hacking attempts and reports what we find."
+      },
+      {
+        "title": "Managed support",
+        "description": "Our team can handle updates, patches and security checks on request."
+      },
+      {
+        "title": "Facility protection",
+        "description": "Our servers sit in a facility with redundant power, cooling and fire-detection systems."
+      }
+    ],
+    "tab1Label": "What is included",
+    "tab1Heading": "What is included",
+    "tab2Label": "Who is it for?",
+    "tab2Heading": "Who is it for?",
+    "features": [
+      {
+        "title": "Dedicated resource allocation",
+        "description": "Your own allocation of CPU, memory and disk."
+      },
+      {
+        "title": "Dedicated IP address",
+        "description": "A dedicated IP address with every plan."
+      },
+      {
+        "title": "Monthly bandwidth allowance",
+        "description": "Monthly bandwidth allowance."
+      },
+      {
+        "title": "Full administrator access",
+        "description": "Full administrator access to your server."
+      },
+      {
+        "title": "Resource monitoring",
+        "description": "See CPU, memory and disk use."
+      },
+      {
+        "title": "Plan upgrades",
+        "description": "Upgrades to a bigger plan when you need them."
+      },
+      {
+        "title": "Multiple websites",
+        "description": "Multiple websites on one server, on plans that include it."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Growing business websites",
+        "description": "Growing business websites that have outgrown shared hosting."
+      },
+      {
+        "title": "ASP.NET websites and apps",
+        "description": "ASP.NET websites and web applications that need their own Windows environment."
+      },
+      {
+        "title": "Developers and agencies",
+        "description": "Developers and agencies running several client sites on one server."
+      },
+      {
+        "title": "Test or staging servers",
+        "description": "Teams that need a test or staging server without buying hardware."
+      },
+      {
+        "title": "Microsoft business software",
+        "description": "Businesses that run Microsoft-based business software."
+      },
+      {
+        "title": "Teams without an in-house admin",
+        "description": "Companies that want their own server but have no in-house administrator (see Fully managed)."
+      }
+    ]
+  },
+  "dedicated": {
+    "securityTabLabel": "Security & Reliability",
+    "securityHeading": "Security & Reliability",
+    "securityItems": [
+      {
+        "title": "Mirrored disks",
+        "description": "RAID 1 keeps your data online if one disk fails."
+      },
+      {
+        "title": "Full administrative access",
+        "description": "Install and configure your own software."
+      },
+      {
+        "title": "Data-centre facility protection",
+        "description": "Redundant power, cooling and fire-detection systems in the facility."
+      },
+      {
+        "title": "Full firewall control",
+        "description": "Full firewall control over your server."
+      },
+      {
+        "title": "Automatic failover",
+        "description": "Your server moves to healthy hardware if a component fails."
+      },
+      {
+        "title": "99.9% uptime target",
+        "description": "99.9% uptime target."
+      },
+      {
+        "title": "DDoS protection",
+        "description": "DDoS protection helps keep the server reachable during attacks."
+      }
+    ],
+    "tab1Label": "What is included",
+    "tab1Heading": "What is included",
+    "tab2Label": "Who is it for?",
+    "tab2Heading": "Who is it for?",
+    "features": [
+      {
+        "title": "Processor and memory choice",
+        "description": "Processor and memory choice on each plan."
+      },
+      {
+        "title": "Tested Super Micro hardware",
+        "description": "Tested Super Micro hardware."
+      },
+      {
+        "title": "Components and OS choice",
+        "description": "Your choice of components and operating system."
+      },
+      {
+        "title": "Bandwidth and free IPs",
+        "description": "Bandwidth and two free IP addresses."
+      },
+      {
+        "title": "Easy upgrades",
+        "description": "Easy upgrades as your workload grows."
+      },
+      {
+        "title": "Multiple databases",
+        "description": "Multiple databases on one server."
+      },
+      {
+        "title": "Management services",
+        "description": "Management services available on request."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Large or busy databases",
+        "description": "Companies running large or busy databases."
+      },
+      {
+        "title": "Predictable business apps",
+        "description": "Business applications that need steady, predictable performance."
+      },
+      {
+        "title": "Heavy-traffic websites",
+        "description": "Websites with heavy, constant traffic."
+      },
+      {
+        "title": "Single-tenant compliance",
+        "description": "Organisations with compliance needs that call for single-tenant hardware."
+      },
+      {
+        "title": "Resellers and agencies",
+        "description": "Resellers and agencies that have outgrown a virtual server."
+      },
+      {
+        "title": "Microsoft business software",
+        "description": "Teams running Microsoft-based business software."
+      }
+    ]
+  },
+  "cloud": {
+    "securityTabLabel": "Security & Reliability",
+    "securityHeading": "Security & Reliability",
+    "securityItems": [
+      {
+        "title": "99.999% SLA",
+        "description": "99.999% SLA on cloud servers."
+      },
+      {
+        "title": "Built on dedicated hardware",
+        "description": "Built on dedicated hardware, not shared with other customers."
+      },
+      {
+        "title": "RAID 1 mirrored drives",
+        "description": "RAID 1 mirrored drives."
+      },
+      {
+        "title": "Automatic failover",
+        "description": "Automatic failover."
+      },
+      {
+        "title": "DDoS protection",
+        "description": "DDoS protection helps keep your server reachable during attacks."
+      },
+      {
+        "title": "Full firewall control",
+        "description": "Full control of the firewall for your package."
+      },
+      {
+        "title": "Facility protection",
+        "description": "Redundant power, cooling and fire-detection systems."
+      }
+    ],
+    "tab1Label": "What is included",
+    "tab1Heading": "What is included",
+    "tab2Label": "Who is it for?",
+    "tab2Heading": "Who is it for?",
+    "features": [
+      {
+        "title": "Dedicated hardware base",
+        "description": "Dedicated hardware base."
+      },
+      {
+        "title": "Instant storage provisioning",
+        "description": "Instant storage provisioning."
+      },
+      {
+        "title": "Dedicated IP address",
+        "description": "One dedicated IP address with every package."
+      },
+      {
+        "title": "Firewall control",
+        "description": "Firewall control for your package."
+      },
+      {
+        "title": "Multiple client accounts",
+        "description": "Multiple client accounts."
+      },
+      {
+        "title": "Scalable resources",
+        "description": "Resources you can add as your traffic grows."
+      },
+      {
+        "title": "Mirrored RAID 1 drives",
+        "description": "Mirrored RAID 1 drives."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Growing traffic",
+        "description": "Websites and applications with growing traffic."
+      },
+      {
+        "title": "Scaling compute and memory",
+        "description": "Businesses that need more memory and processing power over time."
+      },
+      {
+        "title": "Agencies hosting client sites",
+        "description": "Agencies that host several client sites."
+      },
+      {
+        "title": "Control without owning hardware",
+        "description": "Teams that want control without owning hardware."
+      },
+      {
+        "title": "Expand without a new server",
+        "description": "Companies that want to add resources without buying a new server."
+      },
+      {
+        "title": "Developers building to grow",
+        "description": "Developers building applications that will grow."
+      }
+    ]
+  },
+  "management": {
+    "tab1Label": "Who Is It For?",
+    "tab1Heading": "Who Is Server Management For?",
+    "tab2Label": "Why Choose Us?",
+    "tab2Heading": "Why Choose Us?",
+    "features": [
+      {
+        "title": "Businesses with no in-house server administrator",
+        "description": "Teams that need trained Windows server engineers without hiring full-time staff."
+      },
+      {
+        "title": "Developers who want to ship code, not maintain servers",
+        "description": "Focus on building and releasing software while we handle operating system care."
+      },
+      {
+        "title": "Growing companies whose server needs have outgrown a part-time administrator",
+        "description": "Consistent operational coverage as your workload expands."
+      },
+      {
+        "title": "Owners of business-critical Windows applications",
+        "description": "Steady maintenance and rapid issue investigation for key systems."
+      },
+      {
+        "title": "Agencies and web developers looking after client servers",
+        "description": "Reliable engineering support across multiple client environments."
+      },
+      {
+        "title": "Start-ups that need a reliable server without hiring an administrator",
+        "description": "Professional server upkeep from day one."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "Run by CELEXSA, Chennai",
+        "description": "Our engineers are based in Chennai and work directly on your server, from setup to ongoing care."
+      },
+      {
+        "title": "Speak to our team directly",
+        "description": "Call +91 7401 6666 33 to talk to an engineer about your server, your plan or a migration."
+      },
+      {
+        "title": "One team for every Windows server",
+        "description": "The same team looks after Windows VPS, dedicated and cloud servers, so your support stays consistent as you grow."
+      },
+      {
+        "title": "Plain-language reports",
+        "description": "After each piece of work, you receive a clear summary of what we did, what we found and what we recommend next."
+      }
+    ]
+  },
+  "migration": {
+    "securityTabLabel": "Guardrails",
+    "securityHeading": "What you can expect",
+    "securityItems": [
+      {
+        "title": "Plain-language plan",
+        "description": "We explain each step in plain language."
+      },
+      {
+        "title": "Agreed scope",
+        "description": "We agree the scope with you before we start."
+      },
+      {
+        "title": "No passwords in public forms",
+        "description": "We never ask for passwords in public forms."
+      },
+      {
+        "title": "You sign off first",
+        "description": "You sign off on the move before the final switch."
+      }
+    ],
+    "tab1Label": "What we need from you",
+    "tab1Heading": "What we need from you",
+    "tab2Label": "Our migration process",
+    "tab2Heading": "Our migration process",
+    "features": [
+      {
+        "title": "Current host",
+        "description": "Where your site is hosted now."
+      },
+      {
+        "title": "Workload list",
+        "description": "A list of sites, databases and email accounts."
+      },
+      {
+        "title": "Approximate data size",
+        "description": "Helps us plan copy and testing windows."
+      },
+      {
+        "title": "Preferred date and time",
+        "description": "When you would like the switch to happen."
+      },
+      {
+        "title": "Testing contact",
+        "description": "A contact person for testing on the new server."
+      }
+    ],
+    "useCases": [
+      {
+        "title": "1. Assessment and plan",
+        "description": "You tell us what you have and want; we agree scope, timing and what could affect your site."
+      },
+      {
+        "title": "2. Copy and test",
+        "description": "We transfer your data and you and we check everything works on the new server."
+      },
+      {
+        "title": "3. Switch",
+        "description": "We help you point your domain to the new server."
+      },
+      {
+        "title": "4. Check",
+        "description": "We check everything is working after the switch."
+      }
+    ]
+  }
+}

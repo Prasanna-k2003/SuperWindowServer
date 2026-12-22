@@ -1,0 +1,196 @@
+{
+  "showPlaceholderPrices": true,
+  "vpsStartingFrom": {
+    "text": "Plans from â‚¹899 per month",
+    "priceStatus": "placeholder",
+    "gate": "G-04"
+  },
+  "vps": [
+    {
+      "id": "vps-starter",
+      "product": "vps",
+      "name": "Starter",
+      "specs": {
+        "CPU": "2 vCPU",
+        "RAM": "4 GB",
+        "Disk space": "50 GB",
+        "Bandwidth": "4 TB"
+      },
+      "price": 1849,
+      "originalPrice": null,
+      "priceLabel": "INR 1,849",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "Order Now"
+    },
+    {
+      "id": "vps-business",
+      "product": "vps",
+      "name": "Business",
+      "specs": {
+        "CPU": "2 vCPU",
+        "RAM": "8 GB",
+        "Disk space": "100 GB",
+        "Bandwidth": "8 TB"
+      },
+      "price": 2549,
+      "originalPrice": null,
+      "priceLabel": "INR 2,549",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "Order Now"
+    },
+    {
+      "id": "vps-pro",
+      "product": "vps",
+      "name": "Pro",
+      "specs": {
+        "CPU": "4 vCPU",
+        "RAM": "16 GB",
+        "Disk space": "200 GB",
+        "Bandwidth": "16 TB"
+      },
+      "price": 3949,
+      "originalPrice": null,
+      "priceLabel": "INR 3,949",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "Order Now"
+    },
+    {
+      "id": "vps-max",
+      "product": "vps",
+      "name": "Max",
+      "specs": {
+        "CPU": "8 vCPU",
+        "RAM": "32 GB",
+        "Disk space": "400 GB",
+        "Bandwidth": "32 TB"
+      },
+      "price": 6949,
+      "originalPrice": null,
+      "priceLabel": "INR 6,949",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "Order Now"
+    }
+  ],
+  "dedicated": [
+    {
+      "id": "dedicated-basic",
+      "product": "dedicated",
+      "name": "Small Biz",
+      "specs": {
+        "Processor": "4 cores (Intel quad-core)",
+        "RAM": "8 GB",
+        "Storage": "2 x 500 GB SATA hard disks",
+        "Bandwidth": "5 TB",
+        "Free IPs": "2"
+      },
+      "price": 9000,
+      "originalPrice": 11250,
+      "priceUsd": 97.43,
+      "yearlyPrice": 86400,
+      "yearlyPriceUsd": 935.33,
+      "priceLabel": "INR 9,000",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "BUY NOW"
+    },
+    {
+      "id": "dedicated-sme",
+      "product": "dedicated",
+      "name": "SME",
+      "specs": {
+        "Processor": "4 cores (Intel quad-core)",
+        "RAM": "16 GB",
+        "Storage": "2 x 500 GB SATA hard disks",
+        "Bandwidth": "10 TB",
+        "Free IPs": "2"
+      },
+      "price": 10000,
+      "originalPrice": 12500,
+      "priceUsd": 108.26,
+      "yearlyPrice": 96000,
+      "yearlyPriceUsd": 1039.30,
+      "priceLabel": "INR 10,000",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "BUY NOW"
+    },
+    {
+      "id": "dedicated-professional",
+      "product": "dedicated",
+      "name": "Corporate",
+      "specs": {
+        "Processor": "4 cores (Intel quad-core)",
+        "RAM": "32 GB",
+        "Storage": "2 x 1 TB SATA hard disks",
+        "Bandwidth": "10 TB",
+        "Free IPs": "2"
+      },
+      "price": 11000,
+      "originalPrice": 13750,
+      "priceUsd": 119.09,
+      "yearlyPrice": 105600,
+      "yearlyPriceUsd": 1143.26,
+      "priceLabel": "INR 11,000",
+      "pricePeriod": "per month",
+      "priceStatus": "listed",
+      "buttonText": "BUY NOW"
+    }
+  ],
+  "cloud": [
+    {
+      "id": "cloud-starter",
+      "product": "cloud",
+      "name": "Starter cloud",
+      "specs": {
+        "Hardware": "Dedicated base",
+        "Storage": "RAID 1 mirrored",
+        "Failover": "Automatic",
+        "Firewall": "Package control",
+        "Dedicated IP": "1 included"
+      },
+      "price": null,
+      "priceLabel": "Request a Quote",
+      "pricePeriod": "",
+      "priceStatus": "quote",
+      "buttonText": "Request a Quote"
+    },
+    {
+      "id": "cloud-growth",
+      "product": "cloud",
+      "name": "Growth cloud",
+      "specs": {
+        "Hardware": "Dedicated base",
+        "Storage": "Instant provisioning",
+        "Failover": "Automatic",
+        "Firewall": "Package control",
+        "Dedicated IP": "1 included"
+      },
+      "price": null,
+      "priceLabel": "Request a Quote",
+      "pricePeriod": "",
+      "priceStatus": "quote",
+      "buttonText": "Request a Quote"
+    },
+    {
+      "id": "cloud-scale",
+      "product": "cloud",
+      "name": "Scale cloud",
+      "specs": {
+        "Hardware": "Dedicated base",
+        "Storage": "Instant provisioning",
+        "Failover": "Automatic",
+        "Firewall": "Package control",
+        "Dedicated IP": "1 included"
+      },
+      "price": null,
+      "priceLabel": "Request a Quote",
+      "pricePeriod": "",
+      "priceStatus": "quote",
+      "buttonText": "Request a Quote"
+    }
+  ]
+}

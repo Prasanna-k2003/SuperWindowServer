@@ -1,0 +1,216 @@
+@model SuperWindowsServer.Models.Content.HeroModel
+@{
+    var isHomeHero = string.Equals(Context.Request.Path.Value, "/", StringComparison.Ordinal);
+}
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <span class="hero-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                    <span>@Model.Badge</span>
+                </span>
+                <h1 class="hero-title">
+                    @if (!string.IsNullOrWhiteSpace(Model.HeadlineHighlight) && Model.Headline.EndsWith(Model.HeadlineHighlight))
+                    {
+                        var prefix = Model.Headline[..^Model.HeadlineHighlight.Length];
+                        @prefix<span class="hero-title-accent">@Model.HeadlineHighlight</span>
+                    }
+                    else
+                    {
+                        @Model.Headline
+                    }
+                </h1>
+                <p class="hero-sub">@Model.SubHeadline</p>
+                @if (!string.IsNullOrWhiteSpace(Model.ExtraSubLine))
+                {
+                    <p class="hero-extra-sub">@Model.ExtraSubLine</p>
+                }
+                <div class="hero-actions">
+                    @if (isHomeHero || Model.VisualVariant == "dedicated")
+                    {
+                        <a class="btn btn-primary-scs" href="#plans">
+                            <span>View Server Plans</span>
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-primary-scs" href="@Model.PrimaryButtonHref">
+                            <span>@Model.PrimaryButtonText</span>
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                    }
+                </div>
+                @if (Model.HeroBadges != null && Model.HeroBadges.Count > 0)
+                {
+                    <div class="hero-badges-row" aria-label="Included highlights">
+                        @for (var b = 0; b < Model.HeroBadges.Count; b++)
+                        {
+                            <span class="hero-mini-badge">
+                                @if (b == 0)
+                                {
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                                }
+                                else if (b == 1)
+                                {
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                }
+                                else
+                                {
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                }
+                                <span>@Model.HeroBadges[b]</span>
+                            </span>
+                        }
+                    </div>
+                }
+
+                @if (Model.TrustItems != null && Model.TrustItems.Count > 0)
+                {
+                    <div class="hero-trust-grid" aria-label="Key benefits">
+                        @for (var i = 0; i < Model.TrustItems.Count; i++)
+                        {
+                            var item = Model.TrustItems[i];
+                            <div class="hero-trust-item">
+                                @switch (i % 4)
+                                {
+                                    case 0:
+                                        <svg class="trust-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                        break;
+                                    case 1:
+                                        <svg class="trust-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                                        break;
+                                    case 2:
+                                        <svg class="trust-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                        break;
+                                    default:
+                                        <svg class="trust-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        break;
+                                }
+                                <span>@item</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="hero-showcase-card @(Model.HasBlueGlow ? "hero-showcase-glow" : "")">
+                @{
+                    var heroPhoto = Model.VisualVariant switch
+                    {
+                        "vps" => Url.Content("~/img/hero-server.jpg"),
+                        "dedicated" => Url.Content("~/img/hero-dedicated.jpg"),
+                        "cloud" => Url.Content("~/img/hero-cloud.jpg"),
+                        "management" => Url.Content("~/img/management-hero.jpg"),
+                        "migration" => Url.Content("~/img/migration-hero.jpg"),
+                        _ => null
+                    };
+                    var heroPhotoAlt = Model.VisualVariant switch
+                    {
+                        "vps" => "Rows of enterprise servers in a data centre",
+                        "dedicated" => "Single-tenant enterprise server rack in a data centre",
+                        "cloud" => "Data centre aisle with high-density server racks",
+                        "management" => "Data centre server racks with structured cabling",
+                        "migration" => "Networked server rack with fibre cabling in a data centre",
+                        _ => ""
+                    };
+                    var isMgmtOverlay = Model.VisualVariant == "management";
+                }
+                <div class="hero-showcase-media @(heroPhoto != null ? "hero-showcase-media-photo" : "") @(isMgmtOverlay ? "hero-showcase-media-navy" : "")">
+                    @if (heroPhoto != null)
+                    {
+                        <img src="@heroPhoto" alt="@heroPhotoAlt" width="1200" height="715" />
+                    }
+                    else
+                    {
+                        <img src="~/img/hero-@(Model.VisualVariant).svg" alt="" width="480" height="240" />
+                    }
+                </div>
+                @if (Model.HeroSteps != null && Model.HeroSteps.Count > 0)
+                {
+                    <div class="hero-showcase-steps">
+                        <div class="hero-showcase-steps-head">
+                            <span class="hero-steps-pill">@(Model.StepsHeading ?? "How it works")</span>
+                            <span class="hero-steps-headline">Get Started in Three Steps</span>
+                        </div>
+                        <div class="hero-showcase-steps-grid hero-steps-compact-grid">
+                            @if (Model.VisualVariant == "management")
+                            {
+                                <a class="stepper-step-item stepper-step-compact" href="#enquiry">
+                                    <span class="stepper-num">1</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">Tell us about your server</span>
+                                        <span class="stepper-desc">Share what you run and what worries you.</span>
+                                    </span>
+                                </a>
+                                <a class="stepper-step-item stepper-step-compact" href="#support-levels">
+                                    <span class="stepper-num">2</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">We recommend a level</span>
+                                        <span class="stepper-desc">Choose self-managed, or fully managed support.</span>
+                                    </span>
+                                </a>
+                                <a class="stepper-step-item stepper-step-compact" href="#enquiry">
+                                    <span class="stepper-num">3</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">We start and report back</span>
+                                        <span class="stepper-desc">You receive a plain-language summary of each piece of work.</span>
+                                    </span>
+                                </a>
+                            }
+                            else if (Model.VisualVariant == "migration")
+                            {
+                                <a class="stepper-step-item stepper-step-compact" href="#what-we-migrate">
+                                    <span class="stepper-num">1</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">Assessment and plan</span>
+                                        <span class="stepper-desc">We agree the scope and timing with you.</span>
+                                    </span>
+                                </a>
+                                <a class="stepper-step-item stepper-step-compact" href="#enquiry">
+                                    <span class="stepper-num">2</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">Copy and test</span>
+                                        <span class="stepper-desc">We check everything on the new server first.</span>
+                                    </span>
+                                </a>
+                                <a class="stepper-step-item stepper-step-compact" href="#enquiry">
+                                    <span class="stepper-num">3</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">Switch and check</span>
+                                        <span class="stepper-desc">You approve the switch, then we confirm everything works.</span>
+                                    </span>
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="stepper-step-item stepper-step-compact" href="#plans">
+                                    <span class="stepper-num">1</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">@(isHomeHero ? "Choose a plan" : "Choose a server")</span>
+                                        <span class="stepper-desc">Pick a plan or request a custom build.</span>
+                                    </span>
+                                </a>
+                                <a class="stepper-step-item stepper-step-compact" href="#enquiry">
+                                    <span class="stepper-num">2</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">We set it up</span>
+                                        <span class="stepper-desc">Your hardware and operating system are prepared.</span>
+                                    </span>
+                                </a>
+                                <a class="stepper-step-item stepper-step-compact" href="#enquiry">
+                                    <span class="stepper-num">3</span>
+                                    <span class="stepper-copy">
+                                        <span class="stepper-title">Receive access</span>
+                                        <span class="stepper-desc">Log in and start working, with help if you need it.</span>
+                                    </span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

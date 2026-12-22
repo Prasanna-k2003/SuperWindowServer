@@ -1,0 +1,28 @@
+Hero Server Photograph (wwwroot/img/hero-server.jpg)
+- Source URL: https://images.unsplash.com/photo-1506399558188-acca6f8cbf41
+- Description: Rows of black server racks in a data center
+- Photographer: imgix (via Unsplash)
+- Licence: Unsplash License (free for commercial and non-commercial use; https://unsplash.com/license)
+- Dimensions: 1200 x 715 px (183,466 bytes)
+
+Server Management Hero Photograph (wwwroot/img/management-hero.jpg)
+- Source URL: https://www.pexels.com/photo/computer-server-in-data-center-room-17489163/
+- Description: Computer server racks in a data center room
+- Photographer: Panumas Nikhomkhai (via Pexels)
+- Licence: Pexels License (free for commercial and non-commercial use; https://www.pexels.com/license/)
+- Dimensions: 1200 x 715 px (89,997 bytes)
+
+Server Migration Hero Photograph (wwwroot/img/migration-hero.jpg)
+- Source URL: https://unsplash.com/photos/cable-network-ef010cbdcc31 (https://images.unsplash.com/photo-1558494949-ef010cbdcc31)
+- Description: Server rack with network cables
+- Photographer: Taylor Vick (via Unsplash)
+- Licence: Unsplash License (free for commercial and non-commercial use; https://unsplash.com/license)
+- Dimensions: 1200 x 715 px (212,350 bytes)
+
+
+Contact Support Photograph (wwwroot/img/contact-support.jpg)
+- Source URL: https://www.pexels.com/photo/man-smiling-while-wearing-a-headset-7681839/
+- Description: Smiling customer support agent at a desk wearing a headset
+- Photographer: Mikhail Nilov (via Pexels)
+- Licence: Pexels License (free for commercial and non-commercial use; https://www.pexels.com/license/)
+- Dimensions: 1200 x 750 px (74,772 bytes)
