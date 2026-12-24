@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SuperWindowsServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7041d37d183c07036ab30cc906bbef76a9ad1673")]
 [assembly: System.Reflection.AssemblyProductAttribute("SuperWindowsServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SuperWindowsServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

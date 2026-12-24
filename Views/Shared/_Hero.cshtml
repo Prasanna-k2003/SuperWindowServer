@@ -2,7 +2,7 @@
 @{
     var isHomeHero = string.Equals(Context.Request.Path.Value, "/", StringComparison.Ordinal);
 }
-<section class="hero-section">
+<section class="hero-section hero-section--@Model.VisualVariant">
     <div class="container">
         <div class="hero-grid">
             <div>

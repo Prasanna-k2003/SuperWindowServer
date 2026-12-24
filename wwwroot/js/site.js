@@ -336,10 +336,22 @@
 
     document.querySelectorAll('[data-inr-label][data-usd-label]').forEach(function (el) {
       var card = el.closest('[data-vps-plan-card="true"]');
-      if (card && isYearly && el.hasAttribute('data-yearly-inr-label')) {
-        el.textContent = isUsd ? el.getAttribute('data-yearly-usd-label') : el.getAttribute('data-yearly-inr-label');
+      var raw = (card && isYearly && el.hasAttribute('data-yearly-inr-label'))
+        ? (isUsd ? el.getAttribute('data-yearly-usd-label') : el.getAttribute('data-yearly-inr-label'))
+        : (isUsd ? el.getAttribute('data-usd-label') : el.getAttribute('data-inr-label'));
+      var m = String(raw || '').trim().match(/^(INR|USD|₹|\$)\s*(.+)$/);
+      if (m && el.classList.contains('plan-price')) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+        var cur = document.createElement('span');
+        cur.className = 'plan-currency';
+        cur.textContent = (m[1] === 'USD' || m[1] === '$') ? '$' : '₹';
+        var amt = document.createElement('span');
+        amt.className = 'plan-amount';
+        amt.textContent = m[2];
+        el.appendChild(cur);
+        el.appendChild(amt);
       } else {
-        el.textContent = isUsd ? el.getAttribute('data-usd-label') : el.getAttribute('data-inr-label');
+        el.textContent = raw;
       }
     });
 
@@ -398,32 +410,41 @@
     });
   }
 
-  var billingWrap = document.querySelector('[data-billing-toggle]');
-  if (billingWrap) {
-    var billingTabs = billingWrap.querySelectorAll('[data-billing-period]');
-    var activateBilling = function (tab) {
-      activeBilling = tab.getAttribute('data-billing-period') || 'monthly';
-      billingTabs.forEach(function (t) {
-        var selected = t === tab;
-        t.classList.toggle('is-active', selected);
-        t.setAttribute('aria-selected', selected ? 'true' : 'false');
-        t.tabIndex = selected ? 0 : -1;
+  var billingWraps = document.querySelectorAll('[data-billing-toggle]');
+  if (billingWraps.length > 0) {
+    var syncBillingUI = function (period) {
+      activeBilling = period === 'yearly' ? 'yearly' : 'monthly';
+      billingWraps.forEach(function (wrap) {
+        if (wrap.hasAttribute('data-billing-slider')) {
+          wrap.setAttribute('data-active', activeBilling);
+        }
+        var tabs = wrap.querySelectorAll('[data-billing-period]');
+        tabs.forEach(function (t) {
+          var selected = (t.getAttribute('data-billing-period') || 'monthly') === activeBilling;
+          t.classList.toggle('is-active', selected);
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          t.tabIndex = selected ? 0 : -1;
+        });
       });
       applyPricing();
     };
-    billingTabs.forEach(function (tab, idx) {
-      tab.addEventListener('click', function () {
-        activateBilling(tab);
-      });
-      tab.addEventListener('keydown', function (e) {
-        var next = null;
-        if (e.key === 'ArrowRight') next = (idx + 1) % billingTabs.length;
-        if (e.key === 'ArrowLeft') next = (idx - 1 + billingTabs.length) % billingTabs.length;
-        if (next !== null) {
-          e.preventDefault();
-          billingTabs[next].focus();
-          activateBilling(billingTabs[next]);
-        }
+    billingWraps.forEach(function (wrap) {
+      var billingTabs = wrap.querySelectorAll('[data-billing-period]');
+      billingTabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          syncBillingUI(tab.getAttribute('data-billing-period') || 'monthly');
+        });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % billingTabs.length;
+          if (e.key === 'ArrowLeft') next = (idx - 1 + billingTabs.length) % billingTabs.length;
+          if (next !== null) {
+            e.preventDefault();
+            var nextPeriod = billingTabs[next].getAttribute('data-billing-period') || 'monthly';
+            billingTabs[next].focus();
+            syncBillingUI(nextPeriod);
+          }
+        });
       });
     });
   }
@@ -519,23 +540,29 @@
 
     var formatMatchedPrice = function (plan, mode, isUsd, isYearly) {
       if (mode === 'cloud') {
-        if (isUsd) {
+        if (isUsd && plan.priceUsd > 0) {
           var usdVal = isYearly ? plan.yearlyPriceUsd : plan.priceUsd;
-          return 'USD ' + usdVal.toFixed(2);
+          return '$ ' + usdVal.toFixed(2);
         }
         var inrVal = isYearly ? plan.yearlyPrice : plan.price;
         return formatInr(inrVal);
       }
       if (mode === 'dedicated') {
-        if (isUsd) {
+        if (isUsd && plan.priceUsd > 0) {
           var dedUsdVal = isYearly ? plan.yearlyPriceUsd : plan.priceUsd;
-          return 'USD ' + Number(dedUsdVal).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          return '$ ' + Number(dedUsdVal).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         var dedInrVal = isYearly ? plan.yearlyPrice : plan.price;
-        return 'INR ' + Math.round(dedInrVal).toLocaleString('en-US');
+        return '₹ ' + Math.round(dedInrVal).toLocaleString('en-US');
       }
       var vpsInrAmount = isYearly ? Math.round(plan.price * 12 * 0.8) : plan.price;
-      return isUsd ? formatUsd(vpsInrAmount) : formatInr(vpsInrAmount);
+      if (isUsd && plan.priceUsd > 0) {
+        var vpsUsdAmount = isYearly
+          ? (plan.yearlyPriceUsd > 0 ? plan.yearlyPriceUsd : Number((plan.priceUsd * 12 * 0.8).toFixed(2)))
+          : plan.priceUsd;
+        return '$ ' + Number(vpsUsdAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return '₹ ' + Math.round(vpsInrAmount).toLocaleString('en-US');
     };
 
     var formatMatchedIncludes = function (plan, mode) {
@@ -570,6 +597,27 @@
       return steps[raw] !== undefined ? steps[raw] : fallbackVal;
     };
 
+    var renderCalcPrice = function (el, formatted) {
+      if (!el) return;
+      var text = String(formatted || '').trim();
+      var m = text.match(/^(INR|USD|₹|\$)\s*(.+)$/);
+      while (el.firstChild) el.removeChild(el.firstChild);
+      if (m) {
+        var rawSym = m[1];
+        var sym = (rawSym === 'USD' || rawSym === '$') ? '$' : '₹';
+        var cur = document.createElement('span');
+        cur.className = 'calc-currency';
+        cur.textContent = sym;
+        var amt = document.createElement('span');
+        amt.className = 'calc-amount';
+        amt.textContent = m[2];
+        el.appendChild(cur);
+        el.appendChild(amt);
+      } else {
+        el.textContent = text;
+      }
+    };
+
     var updateVpsCalc = function () {
       var cpu = readSliderValue(cpuSlider, cpuSteps, cpuSteps[0]);
       var ram = readSliderValue(ramSlider, ramSteps, ramSteps[0]);
@@ -590,16 +638,13 @@
       var isYearly = activeBilling === 'yearly';
 
       if (calcMode === 'dedicated') {
-        var inrMonthly = 9000 + Math.max(0, cpu - 4) * 666.67 + Math.max(0, ram - 8) * 83.33 + Math.max(0, disk - 5) * 200;
-        var usdMonthly = 97.43 + Math.max(0, cpu - 4) * 7.22 + Math.max(0, ram - 8) * 0.90 + Math.max(0, disk - 5) * 2.17;
-        var inrDisp = isYearly ? Math.round(inrMonthly * 12 * 0.8) : Math.round(inrMonthly);
-        var usdDisp = isYearly ? Number((usdMonthly * 12 * 0.8).toFixed(2)) : Number(usdMonthly.toFixed(2));
-        var inrOrig = Math.round(inrDisp / 0.8);
-        var usdOrig = Number((usdDisp / 0.8).toFixed(2));
+        var m = 9000 + Math.max(0, cpu - 4) * 1250 + Math.max(0, ram - 8) * 62.5 + Math.max(0, disk - 5) * 100;
+        var inrDisp = Math.round(isYearly ? (m * 10) : m);
+        var usdDisp = Math.round(isYearly ? ((m * 10) / 75) : (m / 75));
         var dedPriceStr = isUsd
-          ? ('USD ' + usdDisp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
-          : ('INR ' + inrDisp.toLocaleString('en-US'));
-        currentDedPriceText = dedPriceStr + ' ' + (isYearly ? 'per year' : 'per month');
+          ? ('$ ' + usdDisp.toLocaleString('en-US'))
+          : ('₹ ' + inrDisp.toLocaleString('en-IN'));
+        currentDedPriceText = dedPriceStr + ' ' + (isYearly ? '/ year' : '/ month');
 
         if (summaryEl) summaryEl.classList.remove('is-custom');
         if (estimateLabelEl) estimateLabelEl.textContent = 'ESTIMATED DEDICATED SERVER COST';
@@ -611,8 +656,8 @@
           priceRowEl.hidden = false;
           priceRowEl.style.display = '';
         }
-        if (priceValEl) priceValEl.textContent = dedPriceStr;
-        if (pricePeriodEl) pricePeriodEl.textContent = isYearly ? 'per year' : 'per month';
+        renderCalcPrice(priceValEl, dedPriceStr);
+        if (pricePeriodEl) pricePeriodEl.textContent = isYearly ? '/ year' : '/ month';
         if (deployBtnTextEl) deployBtnTextEl.textContent = 'START WITH THIS PLAN';
         return;
       }
@@ -635,8 +680,8 @@
           priceRowEl.hidden = false;
           priceRowEl.style.display = '';
         }
-        if (priceValEl) priceValEl.textContent = formatMatchedPrice(currentMatch, calcMode, isUsd, isYearly);
-        if (pricePeriodEl) pricePeriodEl.textContent = isYearly ? 'per year' : 'per month';
+        renderCalcPrice(priceValEl, formatMatchedPrice(currentMatch, calcMode, isUsd, isYearly));
+        if (pricePeriodEl) pricePeriodEl.textContent = isYearly ? '/ year' : '/ month';
       } else if (calcMode === 'dedicated' && plans.length > 0) {
         var topPlan = plans[plans.length - 1];
         var extraCores = Math.max(0, currentSpecs.cpu - topPlan.cpuNum);
@@ -657,12 +702,13 @@
           priceRowEl.hidden = false;
           priceRowEl.style.display = '';
         }
-        if (priceValEl) {
-          priceValEl.textContent = isUsd
+        renderCalcPrice(
+          priceValEl,
+          isUsd
             ? ('USD ' + Number(customUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
-            : ('INR ' + Math.round(customInr).toLocaleString('en-US'));
-        }
-        if (pricePeriodEl) pricePeriodEl.textContent = isYearly ? 'per year' : 'per month';
+            : ('INR ' + Math.round(customInr).toLocaleString('en-US'))
+        );
+        if (pricePeriodEl) pricePeriodEl.textContent = isYearly ? '/ year' : '/ month';
         if (includesEl) {
           includesEl.hidden = false;
           includesEl.style.display = '';

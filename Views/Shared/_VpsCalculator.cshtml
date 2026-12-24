@@ -39,6 +39,13 @@
             <span class="section-tag">@Model.Tag</span>
             <h2 class="section-title">@Model.Heading</h2>
         </div>
+        <div class="calc-billing-toggle-wrap">
+            <div class="calc-billing-switch" role="tablist" aria-label="Calculator billing period" data-billing-toggle data-billing-slider data-active="monthly">
+                <span class="calc-billing-thumb" aria-hidden="true"></span>
+                <button type="button" class="calc-billing-tab is-active" role="tab" id="calc-billing-monthly" aria-selected="true" data-billing-period="monthly" tabindex="0">Monthly</button>
+                <button type="button" class="calc-billing-tab" role="tab" id="calc-billing-yearly" aria-selected="false" data-billing-period="yearly" tabindex="-1">Yearly</button>
+            </div>
+        </div>
         <div id="vps-calculator"
              class="calculator-card vps-calculator-card"
              data-calc-mode="@Model.Mode"
@@ -127,10 +134,21 @@
                 <div id="calc-estimate-label" class="calc-estimate-label">@Model.EstimateLabel</div>
                 <div id="calc-plan-name" class="calc-plan-name" @(isDedicatedCalc ? "hidden" : null)>@Model.DefaultPlanName</div>
                 <div id="calc-price-row" class="calc-price-row">
-                    <span id="calc-price-val" class="calc-price-val">@Model.InitialPrice</span>
-                    <span id="calc-price-period" class="calc-price-period">@Model.InitialPricePeriod</span>
+                    @{
+                        var initPrice = (Model.InitialPrice ?? "").Trim();
+                        var priceMatch = System.Text.RegularExpressions.Regex.Match(initPrice, @"^(INR|USD|₹|\$)\s*(.+)$");
+                        var initSym = priceMatch.Success
+                            ? (priceMatch.Groups[1].Value is "USD" or "$" ? "$" : "₹")
+                            : "";
+                    }
+                    <span id="calc-price-val" class="calc-price-val">@if (priceMatch.Success) {<span class="calc-currency">@initSym</span><span class="calc-amount">@priceMatch.Groups[2].Value</span>} else {@initPrice}</span>
+                    @{
+                        var initPeriod = (Model.InitialPricePeriod ?? "").Trim();
+                        if (string.Equals(initPeriod, "per month", StringComparison.OrdinalIgnoreCase)) { initPeriod = "/ month"; }
+                        else if (string.Equals(initPeriod, "per year", StringComparison.OrdinalIgnoreCase)) { initPeriod = "/ year"; }
+                    }
+                    <span id="calc-price-period" class="calc-price-period">@initPeriod</span>
                 </div>
-                <p id="calc-includes-line" class="calc-includes-line">@Model.InitialIncludes</p>
                 <a id="calc-deploy-btn" class="btn btn-primary-scs btn-block calc-deploy-btn" href="#enquiry">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                     <span>@Model.DeployButtonText</span>

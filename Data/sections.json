@@ -14,7 +14,6 @@
       "trustItems": [
         "Private server environment",
         "Free dedicated IP address",
-        "Monthly bandwidth included",
         "30-day money-back guarantee"
       ],
       "heroSteps": [
@@ -80,7 +79,7 @@
       "customBanner": {
         "heading": "Need a different size?",
         "description": "Ask for a custom package.",
-        "buttonText": "Request a Custom Package",
+        "buttonText": "Calculate Custom Price",
         "buttonHref": "#calculator"
       }
     },
@@ -302,8 +301,7 @@
       "trustItems": [
         "Resources scale on demand",
         "Instant storage allocation",
-        "99.999% uptime SLA",
-        "Multi-account management"
+        "99.999% uptime SLA"
       ],
       "heroSteps": [
         {
@@ -448,7 +446,6 @@
       "trustItems": [
         "Single-tenant physical hardware",
         "2 free IP addresses",
-        "Custom hardware options",
         "30-day money-back guarantee"
       ],
       "heroSteps": [
@@ -539,7 +536,7 @@
       "customBanner": {
         "heading": "Need different hardware?",
         "description": "The operating system and components can be chosen to suit your needs. Ask us for a custom build.",
-        "buttonText": "Request a Custom Package",
+        "buttonText": "Calculate Custom Price",
         "buttonHref": "#calculator"
       }
     },
@@ -643,8 +640,7 @@
       "trustItems": [
         "Setup, updates and security checks",
         "Investigation of suspected hacking attempts",
-        "Network and hardware issue investigation",
-        "Scope agreed with you in writing"
+        "Network and hardware issue investigation"
       ],
       "heroSteps": [
         {
@@ -734,7 +730,6 @@
       "visualVariant": "migration",
       "stepsHeading": "How Our Migration Process Works",
       "trustItems": [
-        "Scope and timing agreed with you",
         "Pages, forms and databases tested before the switch",
         "You approve the final switch",
         "Your domain and email addresses stay the same"
@@ -760,28 +755,28 @@
       "subheading": "",
       "items": [
         {
-          "title": "Websites and web applications",
-          "description": "Site files and web applications moved to your new server."
+          "title": "Websites and Web Applications",
+          "description": "We transfer your site files and applications, then test pages and forms on the new server before the final switch."
         },
         {
           "title": "Databases",
-          "description": "Structured database exports and imports handled with care."
+          "description": "Your databases are backed up, moved and checked, so records and connections work correctly after migration."
         },
         {
-          "title": "Email accounts (scope agreed with you)",
-          "description": "Mailboxes and account data transferred within an agreed scope."
+          "title": "Email Accounts",
+          "description": "We move agreed mailboxes and account data, and guide the mail settings needed for a smooth changeover."
         },
         {
-          "title": "Application settings and configuration files",
-          "description": "Environment settings carried over cleanly."
+          "title": "Settings and Configuration",
+          "description": "Application settings and configuration files are reviewed and carried over to match your current setup."
         },
         {
-          "title": "Windows server environments",
-          "description": "Full Windows server workloads migrated safely."
+          "title": "Windows Server Environments",
+          "description": "We plan and move your Windows workloads, including roles and services, based on the scope agreed with you."
         },
         {
-          "title": "Common moves between hosts, shared hosting and servers",
-          "description": "Another host to a Windows VPS, shared hosting to a VPS or dedicated server, or one Windows server to another."
+          "title": "Hosting and Server Moves",
+          "description": "Move from another host or shared hosting to a VPS, dedicated server or a new Windows server."
         }
       ]
     },

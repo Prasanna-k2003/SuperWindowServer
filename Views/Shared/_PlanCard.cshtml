@@ -7,7 +7,7 @@
         : string.Equals(cookieCurr, "USD", StringComparison.OrdinalIgnoreCase);
     var isDedicated = string.Equals(Model.Product, "dedicated", StringComparison.OrdinalIgnoreCase);
     var isCloud = string.Equals(Model.Product, "cloud", StringComparison.OrdinalIgnoreCase);
-    var isInrPriced = Model.Price.HasValue && Model.Price.Value > 0 && Model.PriceLabel.StartsWith("INR", StringComparison.OrdinalIgnoreCase);
+    var isInrPriced = Model.Price.HasValue && Model.Price.Value > 0 && (Model.PriceLabel.StartsWith("INR", StringComparison.OrdinalIgnoreCase) || Model.PriceLabel.StartsWith("₹"));
     var isUsdPriced = isDedicated && Model.Price.HasValue && Model.Price.Value > 0 && Model.PriceLabel.StartsWith("USD", StringComparison.OrdinalIgnoreCase);
     const decimal usdRate = 92.9139m;
 
@@ -36,42 +36,42 @@
         : (isUsdPriced ? monthlyUsd * 12m : 0m);
 
     var monthlyInrLabel = isInrPriced
-        ? Model.PriceLabel
-        : (isUsdPriced ? "INR " + monthlyInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
+        ? (Model.PriceLabel.StartsWith("INR ", StringComparison.OrdinalIgnoreCase) ? "₹ " + Model.PriceLabel.Substring(4).Trim() : Model.PriceLabel)
+        : (isUsdPriced ? "₹ " + monthlyInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
     var monthlyUsdLabel = isInrPriced
-        ? ((isCloud || isDedicated) ? "USD " + monthlyUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "$" + monthlyUsd.ToString("0.00"))
-        : (isUsdPriced ? "USD " + monthlyUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
+        ? ((isCloud || isDedicated) ? "$ " + monthlyUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "$ " + monthlyUsd.ToString("0.00"))
+        : (isUsdPriced ? "$ " + monthlyUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
 
-    var yearlyInrLabel = (isInrPriced || isUsdPriced) ? "INR " + yearlyInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel;
+    var yearlyInrLabel = (isInrPriced || isUsdPriced) ? "₹ " + yearlyInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel;
     var yearlyUsdLabel = isInrPriced
-        ? ((isCloud || isDedicated) ? "USD " + yearlyUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "$" + yearlyUsd.ToString("0.00"))
-        : (isUsdPriced ? "USD " + yearlyUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
+        ? ((isCloud || isDedicated) ? "$ " + yearlyUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "$ " + yearlyUsd.ToString("0.00"))
+        : (isUsdPriced ? "$ " + yearlyUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : Model.PriceLabel);
 
     var eqInrLabel = isDedicated
         ? "Billed " + yearlyInrLabel + " / year"
         : (isCloud
-            ? "INR " + yearlyEqInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " per month"
+            ? "₹ " + yearlyEqInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " per month"
             : (isInrPriced ? "Billed " + yearlyInrLabel + " / year" : ""));
     var eqUsdLabel = isDedicated
         ? "Billed " + yearlyUsdLabel + " / year"
         : (isCloud
-            ? "USD " + yearlyEqUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " per month"
+            ? "$ " + yearlyEqUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " per month"
             : (isInrPriced ? "Billed " + yearlyUsdLabel + " / year" : ""));
 
     var saveInr = (isInrPriced || isUsdPriced) ? (monthlyInr * 12m) - yearlyInr : 0m;
     var saveUsd = (isInrPriced || isUsdPriced) ? (monthlyUsd * 12m) - yearlyUsd : 0m;
     var saveInrLabel = (isInrPriced || isUsdPriced)
-        ? "Pay yearly to save INR " + saveInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
+        ? "Pay yearly to save ₹ " + saveInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
         : "";
     var saveUsdLabel = isInrPriced
         ? ((isCloud || isDedicated)
-            ? "Pay yearly to save USD " + saveUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
-            : "Pay yearly to save $" + saveUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)")
+            ? "Pay yearly to save $ " + saveUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
+            : "Pay yearly to save $ " + saveUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)")
         : (isUsdPriced
-            ? "Pay yearly to save USD " + saveUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
+            ? "Pay yearly to save $ " + saveUsd.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)"
             : "");
-    var yearlySaveInrLabel = isDedicated ? "Save INR " + saveInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)" : "Save 20%";
-    var yearlySaveUsdLabel = isDedicated ? "Save USD " + saveUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)" : "Save 20%";
+    var yearlySaveInrLabel = isDedicated ? "Save ₹ " + saveInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)" : "Save 20%";
+    var yearlySaveUsdLabel = isDedicated ? "Save $ " + saveUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) + " (20% off)" : "Save 20%";
 
     var hasOriginalPrice = (isVps || isDedicated) && Model.OriginalPrice.HasValue && Model.OriginalPrice.Value > 0m;
     var origInr = hasOriginalPrice
@@ -84,20 +84,60 @@
                 ? Math.Round(monthlyUsd / 0.8m, 2, MidpointRounding.AwayFromZero)
                 : Math.Round(origInr / usdRate, 2, MidpointRounding.AwayFromZero)))
         : 0m;
-    var origInrLabel = hasOriginalPrice ? "INR " + origInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "";
+    var origInrLabel = hasOriginalPrice ? "₹ " + origInr.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "";
     var origUsdLabel = hasOriginalPrice
         ? (isDedicated
-            ? "USD " + origUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture)
+            ? "$ " + origUsd.ToString("N2", System.Globalization.CultureInfo.InvariantCulture)
             : (isCloud
-                ? "USD " + origUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
-                : "$" + origUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)))
+                ? "$ " + origUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
+                : "$ " + origUsd.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)))
         : "";
-    var yearlyOrigInrLabel = (hasOriginalPrice && isDedicated) ? "INR " + Math.Round(yearlyInr / 0.8m, 0, MidpointRounding.AwayFromZero).ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "";
-    var yearlyOrigUsdLabel = (hasOriginalPrice && isDedicated) ? "USD " + Math.Round(yearlyUsd / 0.8m, 2, MidpointRounding.AwayFromZero).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "";
+    var yearlyOrigInrLabel = (hasOriginalPrice && isDedicated) ? "₹ " + Math.Round(yearlyInr / 0.8m, 0, MidpointRounding.AwayFromZero).ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "";
+    var yearlyOrigUsdLabel = (hasOriginalPrice && isDedicated) ? "$ " + Math.Round(yearlyUsd / 0.8m, 2, MidpointRounding.AwayFromZero).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "";
+
+    var hasExactDedicated = isDedicated && (Model.Id == "dedicated-basic" || Model.Id == "dedicated-sme" || Model.Id == "dedicated-professional");
+    if (hasExactDedicated)
+    {
+        if (Model.Id == "dedicated-basic")
+        {
+            monthlyInrLabel = "₹ 9,000";
+            monthlyUsdLabel = "$ 120";
+            yearlyInrLabel = "₹ 90,000";
+            yearlyUsdLabel = "$ 1,200";
+            origInrLabel = "₹ 11,250";
+            origUsdLabel = "$ 150";
+            yearlyOrigInrLabel = "₹ 1,12,500";
+            yearlyOrigUsdLabel = "$ 1,500";
+        }
+        else if (Model.Id == "dedicated-sme")
+        {
+            monthlyInrLabel = "₹ 10,000";
+            monthlyUsdLabel = "$ 133";
+            yearlyInrLabel = "₹ 1,00,000";
+            yearlyUsdLabel = "$ 1,333";
+            origInrLabel = "₹ 12,500";
+            origUsdLabel = "$ 167";
+            yearlyOrigInrLabel = "₹ 1,25,000";
+            yearlyOrigUsdLabel = "$ 1,667";
+        }
+        else
+        {
+            monthlyInrLabel = "₹ 11,000";
+            monthlyUsdLabel = "$ 147";
+            yearlyInrLabel = "₹ 1,10,000";
+            yearlyUsdLabel = "$ 1,467";
+            origInrLabel = "₹ 13,750";
+            origUsdLabel = "$ 183";
+            yearlyOrigInrLabel = "₹ 1,37,500";
+            yearlyOrigUsdLabel = "$ 1,833";
+        }
+    }
 
     var hasCurrencyPricing = isInrPriced || isUsdPriced;
     var displayLabel = (isUsd && hasCurrencyPricing) ? monthlyUsdLabel : monthlyInrLabel;
     var supportsBillingToggle = (isVps && isInrPriced) || isUsdPriced || (isCloud && isInrPriced) || (isDedicated && isInrPriced);
+    var monthlyPeriodText = hasExactDedicated ? "/ month" : Model.PricePeriod;
+    var yearlyPeriodText = hasExactDedicated ? "/ year" : "per year";
     var planKey = Model.Name.Trim().ToLowerInvariant();
     var cardBtnClass = "btn btn-primary-scs btn-block";
     var ipCount = (planKey == "pro" || planKey == "max") ? "2" : "1";
@@ -113,6 +153,9 @@
             <div class="plan-original-price" data-orig-inr="@origInrLabel" data-orig-usd="@origUsdLabel" @if (!string.IsNullOrEmpty(yearlyOrigInrLabel)) { <text>data-yearly-orig-inr="@yearlyOrigInrLabel" data-yearly-orig-usd="@yearlyOrigUsdLabel"</text> }>@(isUsd ? origUsdLabel : origInrLabel)</div>
         }
         <div class="plan-price-row">
+            @{
+                var cardPriceMatch = System.Text.RegularExpressions.Regex.Match(displayLabel ?? "", @"^(₹|\$)\s*(.+)$");
+            }
             <div class="plan-price"
                  @if (hasCurrencyPricing)
                  {
@@ -121,14 +164,14 @@
                      data-usd-label="@monthlyUsdLabel"
                      data-yearly-inr-label="@yearlyInrLabel"
                      data-yearly-usd-label="@yearlyUsdLabel"</text>
-                 }>@displayLabel</div>
+                 }>@if (cardPriceMatch.Success) {<span class="plan-currency">@cardPriceMatch.Groups[1].Value</span><span class="plan-amount">@cardPriceMatch.Groups[2].Value</span>} else {@displayLabel}</div>
             @if (!string.IsNullOrWhiteSpace(Model.PricePeriod))
             {
                 <span class="plan-period"
                       @if (supportsBillingToggle)
                       {
-                          <text>data-monthly-period="@Model.PricePeriod" data-yearly-period="per year"</text>
-                      }>@Model.PricePeriod</span>
+                          <text>data-monthly-period="@monthlyPeriodText" data-yearly-period="@yearlyPeriodText"</text>
+                      }>@monthlyPeriodText</span>
             }
         @if (supportsBillingToggle)
         {
@@ -142,7 +185,7 @@
         {
             @if (isDedicated)
             {
-                <p class="ded-card-billing-copy">Pay monthly or yearly (20% off yearly). Dedicated hardware and two free IP addresses included.</p>
+                <p class="ded-card-billing-copy">Flexible monthly or yearly billing. Dedicated hardware and two free IP addresses included.</p>
             }
             else
             {

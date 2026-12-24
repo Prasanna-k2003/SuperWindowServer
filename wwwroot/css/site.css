@@ -8178,3 +8178,487 @@ body[data-home="true"] main#main-content>section:nth-of-type(2),
     padding-right: 0;
   }
 }
+
+/* Sliding Monthly / Yearly toggle above the server calculator */
+.calc-billing-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.calc-billing-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 340px);
+  padding: 5px;
+  border-radius: 999px;
+  background: #10243A;
+  border: 1px solid rgba(185, 221, 243, 0.35);
+  box-shadow: 0 10px 24px -10px rgba(16, 36, 58, 0.35);
+  isolation: isolate;
+}
+
+.calc-billing-thumb {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  height: calc(100% - 10px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0078D4 0%, #185ABD 100%);
+  box-shadow: 0 4px 12px rgba(0, 120, 212, 0.38);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.calc-billing-switch[data-active="yearly"] .calc-billing-thumb {
+  transform: translateX(100%);
+}
+
+.calc-billing-tab {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #B9DDF3;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.calc-billing-tab:hover {
+  color: #FFFFFF;
+}
+
+.calc-billing-tab.is-active {
+  color: #FFFFFF;
+}
+
+.calc-billing-tab:focus-visible {
+  outline: 2px solid #B9DDF3;
+  outline-offset: 2px;
+}
+
+.calc-billing-switch .billing-save-badge {
+  background: #B9DDF3;
+  border-color: transparent;
+  color: #10243A;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-billing-thumb {
+    transition: none;
+  }
+}
+
+/* Part 1: Hero trust points - 3 in one row on desktop, 1 column on mobile, tighter bottom gap */
+#main-content .hero-section {
+  padding-bottom: 24px;
+}
+
+@media (min-width: 1024px) {
+  #main-content .hero-section {
+    padding-bottom: 24px;
+  }
+}
+
+.hero-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 16px;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-trust-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+}
+
+.hero-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.hero-trust-item .trust-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Contact hero 3 points: 1 row on desktop, stacked on mobile */
+.contact-support-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .contact-support-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+}
+
+.contact-support-list-item {
+  align-items: flex-start;
+}
+
+/* Part 2: Ensure sticky header never covers Contact enquiry form heading */
+#contact-enquiry {
+  scroll-margin-top: 96px;
+}
+
+/* Part 3: Calculator currency symbol half-height, bottom-aligned, bold light blue + "/ month" / "/ year" */
+#main-content .vps-calc-summary .calc-price-row {
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+#main-content .vps-calc-summary .calc-price-val,
+.calc-price-val {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.18em;
+  line-height: 1;
+}
+
+.calc-price-val .calc-amount {
+  line-height: 1;
+}
+
+.calc-price-val .calc-currency {
+  font-size: 0.5em;
+  font-weight: 800;
+  color: #2F6FED;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+/* Lighter blue tint on dark navy calculator background */
+.vps-calculator-card .calc-price-val .calc-currency,
+.vps-calc-summary .calc-price-val .calc-currency {
+  color: #6EA2FA;
+}
+
+#main-content .vps-calc-summary .calc-price-period,
+.vps-calculator-card .calc-price-period {
+  font-size: 14px;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* Keep currency symbol small and bottom-aligned on plan cards */
+.plan-price .plan-currency {
+  font-size: 0.5em;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-right: 0.16em;
+  vertical-align: baseline;
+}
+
+/* Keep Monthly and Yearly buttons equal width and centred without the Save 20% badge */
+.billing-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.billing-switch .billing-tab {
+  justify-content: center;
+}
+
+/* Server Management & Server Migration hero layout polish */
+#main-content .hero-section.hero-section--management,
+#main-content .hero-section.hero-section--migration {
+  padding: 24px 0;
+}
+
+.hero-section--management .hero-showcase-card,
+.hero-section--migration .hero-showcase-card {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.hero-section--management .hero-showcase-media-photo,
+.hero-section--migration .hero-showcase-media-photo {
+  padding: 0;
+  border-top-left-radius: 19px;
+  border-top-right-radius: 19px;
+  overflow: hidden;
+}
+
+.hero-section--management .hero-showcase-media-photo img,
+.hero-section--migration .hero-showcase-media-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-section--management .hero-showcase-steps,
+.hero-section--migration .hero-showcase-steps {
+  padding: 12px 16px 14px;
+  border-bottom-left-radius: 19px;
+  border-bottom-right-radius: 19px;
+}
+
+.hero-section--management .hero-showcase-steps-head,
+.hero-section--migration .hero-showcase-steps-head {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.hero-section--management .hero-steps-compact-grid,
+.hero-section--migration .hero-steps-compact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hero-section--management .stepper-step-compact,
+.hero-section--migration .stepper-step-compact {
+  padding: 10px 11px;
+  height: 100%;
+  min-height: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-section--management .hero-trust-grid,
+.hero-section--migration .hero-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+  align-items: start;
+}
+
+.hero-section--management .hero-trust-item,
+.hero-section--migration .hero-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.hero-section--management .hero-trust-item .trust-icon,
+.hero-section--migration .hero-trust-item .trust-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (min-width: 1024px) {
+  #main-content .hero-section.hero-section--management,
+  #main-content .hero-section.hero-section--migration {
+    padding: 28px 0;
+  }
+
+  .hero-section--management .hero-grid,
+  .hero-section--migration .hero-grid {
+    align-items: center;
+  }
+
+  .hero-section--management .hero-showcase-media-photo,
+  .hero-section--migration .hero-showcase-media-photo {
+    height: 295px;
+  }
+
+  .hero-section--management .hero-showcase-media-photo img,
+  .hero-section--migration .hero-showcase-media-photo img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .hero-section--management .hero-steps-compact-grid,
+  .hero-section--migration .hero-steps-compact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-section--management .hero-trust-grid,
+  .hero-section--migration .hero-trust-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 14px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-section--management .hero-grid,
+  .hero-section--migration .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .hero-section--management .hero-showcase-media-photo,
+  .hero-section--migration .hero-showcase-media-photo {
+    height: auto;
+  }
+
+  .hero-section--management .hero-showcase-media-photo img,
+  .hero-section--migration .hero-showcase-media-photo img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+/* Centred rounded blue gradient CTA card (replaces full-width navy strip) */
+#main-content > section.section-cta-wrap {
+  background-color: #EAF4FB;
+  padding: 40px 0;
+}
+
+.cta-card-rounded {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #10243A 0%, #185ABD 55%, #0078D4 100%);
+  box-shadow: 0 24px 52px -16px rgba(16, 36, 58, 0.35);
+  border: 1px solid rgba(185, 221, 243, 0.25);
+  text-align: center;
+  color: #F5F9FC;
+}
+
+.cta-card-rounded h2 {
+  color: #FFFFFF;
+}
+
+.cta-card-rounded p {
+  color: rgba(245, 249, 252, 0.9);
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-card-rounded .cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+#main-content .cta-card-rounded .cta-wa-btn {
+  background: rgba(16, 36, 58, 0.45);
+  border: 1.5px solid #B9DDF3;
+  color: #FFFFFF;
+}
+
+#main-content .cta-card-rounded .cta-wa-btn:hover {
+  background: rgba(16, 36, 58, 0.72);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+@media (max-width: 639px) {
+  .cta-card-rounded {
+    padding: 36px 20px;
+    border-radius: 20px;
+  }
+
+  .cta-card-rounded .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-card-rounded .cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Support hero: spacing when 24/7 Support button sits above the 3 points row */
+.contact-support-copy .contact-support-actions {
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+/* Part 2: Equal-size client logo boxes (160x90 desktop, scaled evenly on mobile) */
+.ded-client-card {
+  flex: 0 0 160px;
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+  height: 90px;
+  min-height: 90px;
+  max-height: 90px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.ded-client-card img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .ded-client-card {
+    flex: 0 0 144px;
+    width: 144px;
+    min-width: 144px;
+    max-width: 144px;
+    height: 81px;
+    min-height: 81px;
+    max-height: 81px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ded-client-card {
+    flex: 0 0 128px;
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+    height: 72px;
+    min-height: 72px;
+    max-height: 72px;
+    padding: 10px;
+  }
+}
+
+/* Keep "What We Can Migrate" cards equal height */
+#what-we-migrate .cards-grid {
+  align-items: stretch;
+}
+
+#what-we-migrate .benefit-card {
+  height: 100%;
+}

@@ -7,10 +7,7 @@
             <div class="billing-toggle-wrap">
                 <div class="billing-switch" role="tablist" aria-label="Billing period" data-billing-toggle>
                     <button type="button" class="billing-tab is-active" role="tab" id="billing-monthly" aria-selected="true" data-billing-period="monthly" tabindex="0">@Model.MonthlyLabel</button>
-                    <button type="button" class="billing-tab" role="tab" id="billing-yearly" aria-selected="false" data-billing-period="yearly" tabindex="-1">
-                        <span>@Model.YearlyLabel</span>
-                        <span class="billing-save-badge">@Model.SaveBadge</span>
-                    </button>
+                    <button type="button" class="billing-tab" role="tab" id="billing-yearly" aria-selected="false" data-billing-period="yearly" tabindex="-1">@Model.YearlyLabel</button>
                 </div>
             </div>
         }
