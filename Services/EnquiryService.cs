@@ -9,15 +9,17 @@ public class EnquiryService : IEnquiryService
     private readonly IWebHostEnvironment _env;
     private readonly IMemoryCache _cache;
     private readonly ILogger<EnquiryService> _logger;
+    private readonly string _recipientEmail;
     private static readonly SemaphoreSlim FileLock = new(1, 1);
 
     private const int MaxRequestsPerHour = 5;
 
-    public EnquiryService(IWebHostEnvironment env, IMemoryCache cache, ILogger<EnquiryService> logger)
+    public EnquiryService(IWebHostEnvironment env, IMemoryCache cache, IConfiguration configuration, ILogger<EnquiryService> logger)
     {
         _env = env;
         _cache = cache;
         _logger = logger;
+        _recipientEmail = configuration["Enquiry:RecipientEmail"] ?? "sales@celexsa.com";
     }
 
     public bool IsRateLimited(string ipAddress)
@@ -53,6 +55,7 @@ public class EnquiryService : IEnquiryService
             {
                 SubmittedAtUtc = submittedAt,
                 IpAddress = ipAddress,
+                RecipientEmail = _recipientEmail,
                 enquiry.RoutingTag,
                 ConsentRecord = $"{(enquiry.Consent ? "yes" : "no")} | {submittedAt:yyyy-MM-dd} | {pageSource}",
                 Payload = enquiry
@@ -71,9 +74,10 @@ public class EnquiryService : IEnquiryService
             }
 
             _logger.LogInformation(
-                "Enquiry saved with RoutingTag={RoutingTag} for {Email}",
+                "Enquiry saved with RoutingTag={RoutingTag} for {Email} to Recipient={Recipient}",
                 enquiry.RoutingTag,
-                enquiry.Email);
+                enquiry.Email,
+                _recipientEmail);
 
             return true;
         }

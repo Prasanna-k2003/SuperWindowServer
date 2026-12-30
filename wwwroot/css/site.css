@@ -8662,3 +8662,19 @@ body[data-home="true"] main#main-content>section:nth-of-type(2),
 #what-we-migrate .benefit-card {
   height: 100%;
 }
+
+/* Footer: make entire "Powered by CELEXSA" clickable and highlight CELEXSA */
+.footer-powered-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer-powered-link:hover {
+  text-decoration: underline;
+}
+
+.footer-powered-brand {
+  color: #6EA2FA;
+  font-weight: 700;
+}
